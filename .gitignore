@@ -55,3 +55,5 @@ repair_app.py
 
 # Logs
 *.log
+responsive_upgrade.py
+Responsive_backup_*/

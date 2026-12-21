@@ -657,6 +657,31 @@ def plot_chart(figure):
         linecolor="#a5bfab",
     )
 
+    # Responsive chart presentation
+    figure.update_layout(
+        autosize=True,
+        margin=dict(l=12, r=12, t=65, b=35),
+        legend=dict(
+            orientation="h",
+            yanchor="top",
+            y=-0.24,
+            xanchor="center",
+            x=0.5,
+            font=dict(size=11),
+        ),
+        title_font_size=15,
+    )
+
+    figure.update_xaxes(
+        automargin=True,
+        tickfont=dict(size=11),
+    )
+
+    figure.update_yaxes(
+        automargin=True,
+        tickfont=dict(size=11),
+    )
+
     st.plotly_chart(
         figure,
         use_container_width=True,
@@ -1187,6 +1212,115 @@ canvas {
 
 p { font-size: 14px; }
 </style>
+
+
+<style>
+
+/* MOODBLOOM_RESPONSIVE_DRAWING_V1 */
+
+.panel,
+.toolbar,
+.toolbar > * {
+
+    min-width: 0;
+
+}
+
+canvas {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    height: auto;
+
+}
+
+@media(max-width: 650px) {
+
+    .panel {
+
+        padding: 11px;
+
+        border-radius: 17px;
+
+    }
+
+    .toolbar {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 9px;
+
+    }
+
+    .toolbar label {
+
+        min-width: 0;
+
+        font-size: 14px;
+
+    }
+
+    .toolbar button {
+
+        width: 100%;
+
+        min-height: 45px;
+
+        font-size: 14px;
+
+        padding: 9px;
+
+    }
+
+    .toolbar select {
+
+        width: 100%;
+
+        font-size: 16px;
+
+    }
+
+    input[type="range"] {
+
+        width: 100%;
+
+    }
+
+    #save {
+
+        grid-column: 1 / -1;
+
+    }
+
+    p {
+
+        font-size: 13px;
+
+        line-height: 1.5;
+
+    }
+
+}
+
+@media(max-width: 330px) {
+
+    .toolbar {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+    }
+
+}
+
+</style>
+
+
 </head>
 
 <body>
@@ -1912,6 +2046,159 @@ progress {
     * { transition: none !important; animation: none !important; }
 }
 </style>
+
+
+<style>
+
+/* MOODBLOOM_RESPONSIVE_EXERCISE_V1 */
+
+.player,
+.pose,
+.controls,
+.controls > * {
+
+    min-width: 0;
+
+}
+
+@media(max-width: 650px) {
+
+    .player {
+
+        padding: 14px;
+
+        border-radius: 18px;
+
+    }
+
+    h2 {
+
+        font-size: 21px;
+
+    }
+
+    p {
+
+        font-size: 14px;
+
+        line-height: 1.6;
+
+    }
+
+    .controls {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 9px;
+
+    }
+
+    .controls label {
+
+        font-size: 14px;
+
+    }
+
+    .controls label:has(select) {
+
+        grid-column: 1 / -1;
+
+    }
+
+    select {
+
+        width: 100%;
+
+        font-size: 16px;
+
+        margin-top: 5px;
+
+    }
+
+    button {
+
+        width: 100%;
+
+        min-height: 46px;
+
+        padding: 10px;
+
+    }
+
+    .poses {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 8px;
+
+    }
+
+    .pose {
+
+        padding: 8px 4px;
+
+        border-radius: 15px;
+
+    }
+
+    .pose strong {
+
+        font-size: 13px;
+
+    }
+
+    .pose svg {
+
+        width: 100%;
+
+        height: auto;
+
+        max-height: 220px;
+
+    }
+
+    #timer {
+
+        font-size: 35px;
+
+        text-align: center;
+
+    }
+
+    #alternative {
+
+        font-size: 13px;
+
+        padding: 12px;
+
+    }
+
+}
+
+@media(max-width: 350px) {
+
+    .poses {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+    }
+
+    .pose svg {
+
+        max-width: 180px;
+
+    }
+
+}
+
+</style>
+
+
 </head>
 
 <body>
@@ -2231,6 +2518,84 @@ button {
     .playing { animation: none; }
 }
 </style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<style>
+
+/* MOODBLOOM_RESPONSIVE_RELAX_V1 */
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    width: 100%;
+
+    margin: 0;
+
+}
+
+.box {
+
+    width: 100%;
+
+    max-width: 100%;
+
+}
+
+button {
+
+    max-width: 100%;
+
+    min-height: 46px;
+
+}
+
+@media(max-width: 500px) {
+
+    .box {
+
+        padding: 14px;
+
+        border-radius: 18px;
+
+    }
+
+    .circle {
+
+        width: 115px;
+
+        height: 115px;
+
+        margin: 30px auto;
+
+    }
+
+    p {
+
+        font-size: 14px;
+
+        line-height: 1.6;
+
+    }
+
+    button {
+
+        width: 100%;
+
+        font-size: 15px;
+
+    }
+
+}
+
+</style>
+
+
 </head>
 
 <body>
@@ -4364,6 +4729,1286 @@ routes = {
     "Profile": show_profile,
     "Settings": show_settings,
 }
+
+
+# =====================================================
+# MOODBLOOM_RESPONSIVE_EDITION_V1
+# =====================================================
+st.markdown(
+    r"""
+
+
+<style>
+
+/* MOODBLOOM_RESPONSIVE_EDITION_V1 */
+
+/* =====================================================
+   COLOUR PALETTE
+===================================================== */
+
+:root {
+
+    --mb-purple: #79549a;
+    --mb-purple-dark: #563c70;
+    --mb-lavender: #eee4f8;
+    --mb-pink: #fce4ef;
+    --mb-mint: #e0f1e9;
+    --mb-blue: #e3f1fc;
+    --mb-text: #382d46;
+    --mb-muted: #685773;
+    --mb-border: #eadff0;
+    --mb-white: #fffdfd;
+
+}
+
+
+/* =====================================================
+   MAIN WEBSITE
+===================================================== */
+
+.stApp {
+
+    min-width: 0;
+
+    color: #382d46;
+
+    background:
+
+        radial-gradient(
+            ellipse at 10% 12%,
+            #f9dce9,
+            transparent 43%
+        ),
+
+        radial-gradient(
+            ellipse at 90% 85%,
+            #d9eef7,
+            transparent 45%
+        ),
+
+        linear-gradient(
+            135deg,
+            #e9e1f7,
+            #f1eafa,
+            #e3f0eb
+        ) !important;
+
+}
+
+
+.stApp,
+.stApp p,
+.stApp label {
+
+    font-family:
+        "Trebuchet MS",
+        "Segoe UI",
+        sans-serif;
+
+}
+
+
+[data-testid="stMainBlockContainer"] {
+
+    box-sizing: border-box !important;
+
+    width: calc(100% - 40px) !important;
+
+    max-width: 1280px !important;
+
+    min-width: 0 !important;
+
+    margin: 64px auto 30px !important;
+
+    padding: 24px 28px 28px !important;
+
+    border-radius: 30px !important;
+
+    background: rgba(255, 253, 254, .94) !important;
+
+    border: 1px solid rgba(255, 255, 255, .95);
+
+    box-shadow:
+        0 14px 45px rgba(92, 62, 115, .10);
+
+}
+
+
+[data-testid="stColumn"],
+[data-testid="stVerticalBlock"],
+[data-testid="stElementContainer"],
+[data-testid="stHorizontalBlock"] {
+
+    min-width: 0 !important;
+
+}
+
+
+.stApp iframe {
+
+    max-width: 100% !important;
+
+}
+
+
+.stApp img {
+
+    max-width: 100%;
+
+    height: auto;
+
+}
+
+
+.stApp p,
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp h4 {
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =====================================================
+   HEADINGS
+===================================================== */
+
+h1, h2, h3, h4 {
+
+    color: #483454 !important;
+
+    line-height: 1.35 !important;
+
+}
+
+
+h2 {
+
+    font-size: clamp(22px, 2.2vw, 29px) !important;
+
+}
+
+
+h3 {
+
+    font-size: clamp(17px, 1.7vw, 21px) !important;
+
+}
+
+
+[data-testid="stCaptionContainer"] {
+
+    color: #665674 !important;
+
+}
+
+
+/* =====================================================
+   LOGO AND BRAND
+===================================================== */
+
+.brand {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    width: 100% !important;
+
+    gap: 13px !important;
+
+    margin: 0 0 10px !important;
+
+    padding: 0 !important;
+
+}
+
+
+.brand > div:last-child {
+
+    min-width: 0;
+
+}
+
+
+.brand h1 {
+
+    font-family: Georgia, serif !important;
+
+    font-size: clamp(26px, 3vw, 35px) !important;
+
+    font-weight: 600 !important;
+
+    color: #67477f !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    line-height: 1.2 !important;
+
+}
+
+
+.brand p {
+
+    color: #705d79 !important;
+
+    font-size: clamp(12px, 1.3vw, 15px) !important;
+
+    line-height: 1.5 !important;
+
+    margin: 4px 0 0 !important;
+
+}
+
+
+.logo {
+
+    display: grid !important;
+
+    place-items: center !important;
+
+    width: 58px !important;
+
+    height: 58px !important;
+
+    font-size: 33px !important;
+
+    flex-shrink: 0 !important;
+
+    border-radius: 19px !important;
+
+    background: linear-gradient(
+        135deg,
+        #f9d5e7,
+        #e5dbfa,
+        #dff2ea
+    ) !important;
+
+    box-shadow:
+        inset 0 3px 5px #ffffffaa,
+        0 4px 12px #79549a20;
+
+}
+
+
+/* =====================================================
+   PRIVACY NOTICE
+===================================================== */
+
+.privacy {
+
+    box-sizing: border-box !important;
+
+    width: 100% !important;
+
+    background: #fff5e5 !important;
+
+    color: #704c24 !important;
+
+    border: 1px solid #efdfc5 !important;
+
+    padding: 11px 15px !important;
+
+    margin: 4px 0 8px !important;
+
+    border-radius: 15px !important;
+
+    font-size: 13px !important;
+
+    line-height: 1.6 !important;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.st-key-main_nav {
+
+    width: 100% !important;
+
+    box-sizing: border-box !important;
+
+    border-radius: 20px !important;
+
+    background: #faf6fd !important;
+
+    border: 1px solid #eee3f4 !important;
+
+    padding: 8px !important;
+
+    margin: 0 0 8px !important;
+
+}
+
+
+.st-key-main_nav [role="radiogroup"] {
+
+    display: grid !important;
+
+    grid-template-columns:
+        repeat(8, minmax(0, 1fr)) !important;
+
+    gap: 6px !important;
+
+    width: 100% !important;
+
+    align-items: stretch !important;
+
+}
+
+
+.st-key-main_nav [role="radiogroup"] label {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    text-align: center !important;
+
+    box-sizing: border-box !important;
+
+    min-width: 0 !important;
+
+    width: 100% !important;
+
+    min-height: 46px !important;
+
+    padding: 9px 5px !important;
+
+    margin: 0 !important;
+
+    border-radius: 14px !important;
+
+    background: transparent !important;
+
+    transition:
+        background .2s ease,
+        box-shadow .2s ease;
+
+}
+
+
+.st-key-main_nav [role="radiogroup"] label p {
+
+    color: #563e68 !important;
+
+    font-size: 13px !important;
+
+    font-weight: 600 !important;
+
+    text-align: center !important;
+
+    white-space: normal !important;
+
+    overflow-wrap: normal !important;
+
+    line-height: 1.4 !important;
+
+}
+
+
+.st-key-main_nav [role="radiogroup"]
+label:has(input:checked) {
+
+    background: linear-gradient(
+        120deg,
+        #e7d8fb,
+        #fce0ee
+    ) !important;
+
+    box-shadow:
+        inset 0 -3px #956cb9 !important;
+
+}
+
+
+.st-key-main_nav [role="radiogroup"] label:hover {
+
+    background: #f0e6fa !important;
+
+}
+
+
+.st-key-main_nav label:focus-within {
+
+    outline: 3px solid #805ca5 !important;
+
+    outline-offset: 2px;
+
+}
+
+
+/* =====================================================
+   CARDS
+===================================================== */
+
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stForm"] {
+
+    box-sizing: border-box !important;
+
+    border: 1px solid #ebdfef !important;
+
+    border-radius: 22px !important;
+
+    background: #ffffffed !important;
+
+    box-shadow:
+        0 5px 14px #8062900a;
+
+}
+
+
+[data-testid="stForm"] {
+
+    width: 100% !important;
+
+    padding: 20px !important;
+
+}
+
+
+.soft-card {
+
+    box-sizing: border-box !important;
+
+    width: 100% !important;
+
+    padding: 19px !important;
+
+    border: 1px solid #eadff0 !important;
+
+    border-radius: 21px !important;
+
+    min-height: 105px !important;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+.soft-card h3 {
+
+    color: #563c70 !important;
+
+}
+
+
+.soft-card p {
+
+    color: #584966 !important;
+
+}
+
+
+.quote {
+
+    border-radius: 20px !important;
+
+    padding: 20px !important;
+
+    font-size: 16px !important;
+
+    line-height: 1.7 !important;
+
+    color: #68495c !important;
+
+    background: linear-gradient(
+        115deg,
+        #fff0df,
+        #fce3ed
+    ) !important;
+
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.stButton > button,
+.stDownloadButton > button,
+.stFormSubmitButton > button,
+.stLinkButton > a {
+
+    box-sizing: border-box !important;
+
+    max-width: 100% !important;
+
+    min-height: 46px !important;
+
+    border-radius: 15px !important;
+
+    white-space: normal !important;
+
+    border: 1px solid #dfceec !important;
+
+    transition:
+        background .2s ease,
+        box-shadow .2s ease;
+
+}
+
+
+.stButton > button[kind="secondary"],
+.stDownloadButton > button,
+.stLinkButton > a {
+
+    background: #f0e7fb !important;
+
+    color: #51376a !important;
+
+}
+
+
+.stButton > button[kind="secondary"]:hover,
+.stLinkButton > a:hover {
+
+    background: #e7d8f7 !important;
+
+}
+
+
+button[kind="primary"],
+button[kind="primaryFormSubmit"] {
+
+    background: #79549a !important;
+
+    color: white !important;
+
+    border-color: #79549a !important;
+
+}
+
+
+button[kind="primary"]:hover,
+button[kind="primaryFormSubmit"]:hover {
+
+    background: #684289 !important;
+
+}
+
+
+button:disabled {
+
+    opacity: .6;
+
+}
+
+
+/* =====================================================
+   FORM INPUTS
+===================================================== */
+
+[data-baseweb="input"],
+[data-baseweb="select"] > div,
+[data-baseweb="textarea"] {
+
+    box-sizing: border-box !important;
+
+    max-width: 100% !important;
+
+    min-width: 0 !important;
+
+    border-radius: 13px !important;
+
+    background: #fffdfd !important;
+
+    border-color: #dac9e7 !important;
+
+}
+
+
+input,
+textarea {
+
+    color: #453651 !important;
+
+    -webkit-text-fill-color: #453651;
+
+}
+
+
+[data-testid="stRadio"] [role="radiogroup"] {
+
+    flex-wrap: wrap !important;
+
+}
+
+
+/* =====================================================
+   STATISTICS
+===================================================== */
+
+[data-testid="stMetric"] {
+
+    width: 100% !important;
+
+    min-width: 0 !important;
+
+    box-sizing: border-box !important;
+
+    border-radius: 20px !important;
+
+    padding: 17px !important;
+
+    border: 1px solid #ebdef2 !important;
+
+    background: linear-gradient(
+        135deg,
+        #f0e7fb,
+        #fcebf3
+    ) !important;
+
+}
+
+
+[data-testid="stMetricValue"] {
+
+    font-size: clamp(20px, 2.4vw, 28px) !important;
+
+    color: #563c70 !important;
+
+}
+
+
+[data-testid="stMetricValue"] > div {
+
+    white-space: normal !important;
+
+    overflow-wrap: anywhere !important;
+
+}
+
+
+[data-testid="stMetricLabel"] p {
+
+    white-space: normal !important;
+
+}
+
+
+/* =====================================================
+   CHARTS AND TABLES
+===================================================== */
+
+[data-testid="stPlotlyChart"] {
+
+    max-width: 100% !important;
+
+    min-width: 0 !important;
+
+}
+
+
+[data-testid="stDataFrame"] {
+
+    max-width: 100% !important;
+
+}
+
+
+[data-testid="stAlert"] {
+
+    border-radius: 16px !important;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE CALENDAR
+===================================================== */
+
+.calendar-wrap {
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    overflow-x: auto !important;
+
+}
+
+
+.mood-calendar {
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    min-width: 0 !important;
+
+    table-layout: fixed !important;
+
+    border-spacing: 6px !important;
+
+}
+
+
+.mood-calendar th {
+
+    text-align: center !important;
+
+    padding: 7px 2px !important;
+
+    color: #604576 !important;
+
+}
+
+
+.mood-calendar td {
+
+    box-sizing: border-box !important;
+
+    text-align: center !important;
+
+    height: 86px !important;
+
+    padding: 7px 3px !important;
+
+    border-radius: 15px !important;
+
+    overflow-wrap: anywhere !important;
+
+}
+
+
+.mood-calendar .day {
+
+    font-weight: bold;
+
+    font-size: 14px !important;
+
+}
+
+
+.mood-calendar .face {
+
+    font-size: 27px !important;
+
+}
+
+
+.mood-calendar small {
+
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 11px !important;
+
+    line-height: 1.25 !important;
+
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer {
+
+    text-align: center !important;
+
+    font-size: 13px !important;
+
+    line-height: 1.6 !important;
+
+    color: #695575 !important;
+
+    padding: 20px 8px 8px !important;
+
+}
+
+
+/* =====================================================
+   LAPTOP AND TABLET
+===================================================== */
+
+@media screen and (max-width: 1150px) {
+
+    [data-testid="stMainBlockContainer"] {
+
+        width: calc(100% - 28px) !important;
+
+        padding: 20px !important;
+
+        border-radius: 25px !important;
+
+    }
+
+    .st-key-main_nav [role="radiogroup"] {
+
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr)) !important;
+
+    }
+
+    .brand h1 {
+
+        font-size: 30px !important;
+
+    }
+
+    .logo {
+
+        width: 53px !important;
+
+        height: 53px !important;
+
+        font-size: 30px !important;
+
+    }
+
+}
+
+
+/* =====================================================
+   TABLETS
+===================================================== */
+
+@media screen and (max-width: 850px) {
+
+    [data-testid="stMainBlockContainer"] {
+
+        width: calc(100% - 20px) !important;
+
+        margin: 58px auto 20px !important;
+
+        padding: 17px !important;
+
+        border-radius: 22px !important;
+
+    }
+
+    .brand {
+
+        gap: 10px !important;
+
+    }
+
+    .privacy {
+
+        font-size: 12px !important;
+
+        padding: 10px 12px !important;
+
+    }
+
+    .soft-card {
+
+        padding: 16px !important;
+
+    }
+
+    .mood-calendar {
+
+        border-spacing: 4px !important;
+
+    }
+
+    .mood-calendar td {
+
+        height: 74px !important;
+
+    }
+
+    [data-testid="stMetric"] {
+
+        padding: 14px !important;
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE PHONES
+===================================================== */
+
+@media screen and (max-width: 650px) {
+
+    [data-testid="stMainBlockContainer"] {
+
+        width: calc(100% - 12px) !important;
+
+        margin: 55px auto 12px !important;
+
+        padding: 14px 12px 20px !important;
+
+        border-radius: 20px !important;
+
+    }
+
+    .brand {
+
+        gap: 10px !important;
+
+        margin-bottom: 7px !important;
+
+    }
+
+    .brand h1 {
+
+        font-size: 25px !important;
+
+    }
+
+    .brand p {
+
+        font-size: 12px !important;
+
+    }
+
+    .logo {
+
+        width: 46px !important;
+
+        height: 46px !important;
+
+        font-size: 26px !important;
+
+        border-radius: 15px !important;
+
+    }
+
+    .privacy {
+
+        font-size: 12px !important;
+
+        padding: 10px 12px !important;
+
+        border-radius: 13px !important;
+
+        line-height: 1.55 !important;
+
+    }
+
+    .st-key-main_nav {
+
+        padding: 7px !important;
+
+        border-radius: 17px !important;
+
+    }
+
+    .st-key-main_nav [role="radiogroup"] {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+
+        gap: 5px !important;
+
+    }
+
+    .st-key-main_nav [role="radiogroup"] label {
+
+        padding: 8px 4px !important;
+
+        border-radius: 12px !important;
+
+        min-height: 45px !important;
+
+    }
+
+    .st-key-main_nav [role="radiogroup"] label p {
+
+        font-size: 13px !important;
+
+    }
+
+    h2 {
+
+        font-size: 22px !important;
+
+    }
+
+    h3 {
+
+        font-size: 18px !important;
+
+    }
+
+    h4 {
+
+        font-size: 16px !important;
+
+    }
+
+    [data-testid="stHorizontalBlock"] {
+
+        flex-wrap: wrap !important;
+
+        gap: 12px !important;
+
+    }
+
+    [data-testid="stHorizontalBlock"]
+    > [data-testid="stColumn"] {
+
+        width: 100% !important;
+
+        max-width: 100% !important;
+
+        min-width: 0 !important;
+
+        flex: 1 1 100% !important;
+
+    }
+
+    [data-testid="stForm"] {
+
+        padding: 14px !important;
+
+        border-radius: 18px !important;
+
+    }
+
+    input,
+    select,
+    textarea {
+
+        font-size: 16px !important;
+
+    }
+
+    .stButton > button,
+    .stDownloadButton > button,
+    .stFormSubmitButton > button,
+    .stLinkButton > a {
+
+        width: 100% !important;
+
+        min-height: 47px !important;
+
+        border-radius: 14px !important;
+
+    }
+
+    [data-testid="stMetric"] {
+
+        padding: 14px !important;
+
+        border-radius: 17px !important;
+
+    }
+
+    [data-testid="stMetricValue"] {
+
+        font-size: 23px !important;
+
+    }
+
+    .soft-card {
+
+        min-height: auto !important;
+
+        padding: 15px !important;
+
+        border-radius: 17px !important;
+
+        margin-bottom: 10px !important;
+
+    }
+
+    .quote {
+
+        padding: 16px !important;
+
+        font-size: 15px !important;
+
+        border-radius: 16px !important;
+
+    }
+
+    .mood-calendar {
+
+        border-spacing: 3px !important;
+
+    }
+
+    .mood-calendar th {
+
+        font-size: 11px !important;
+
+        padding: 5px 0 !important;
+
+    }
+
+    .mood-calendar td {
+
+        height: 62px !important;
+
+        padding: 4px 1px !important;
+
+        border-radius: 9px !important;
+
+    }
+
+    .mood-calendar .day {
+
+        font-size: 12px !important;
+
+    }
+
+    .mood-calendar .face {
+
+        font-size: 21px !important;
+
+    }
+
+    .mood-calendar small {
+
+        font-size: 9px !important;
+
+        line-height: 1.15 !important;
+
+    }
+
+    .footer {
+
+        font-size: 12px !important;
+
+        padding: 15px 5px 5px !important;
+
+    }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE PHONES
+===================================================== */
+
+@media screen and (max-width: 380px) {
+
+    [data-testid="stMainBlockContainer"] {
+
+        width: calc(100% - 8px) !important;
+
+        padding: 11px 8px 16px !important;
+
+        border-radius: 17px !important;
+
+    }
+
+    .brand h1 {
+
+        font-size: 23px !important;
+
+    }
+
+    .brand p {
+
+        font-size: 11px !important;
+
+    }
+
+    .logo {
+
+        width: 41px !important;
+
+        height: 41px !important;
+
+        font-size: 23px !important;
+
+    }
+
+    .st-key-main_nav [role="radiogroup"] label p {
+
+        font-size: 12px !important;
+
+    }
+
+    .mood-calendar {
+
+        border-spacing: 2px !important;
+
+    }
+
+    .mood-calendar td {
+
+        height: 57px !important;
+
+        padding: 3px 1px !important;
+
+    }
+
+    .mood-calendar th {
+
+        font-size: 10px !important;
+
+    }
+
+    .mood-calendar .face {
+
+        font-size: 18px !important;
+
+    }
+
+}
+
+
+/* =====================================================
+   TOUCHSCREENS
+===================================================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+    button,
+    a,
+    select {
+
+        touch-action: manipulation;
+
+    }
+
+    button:active {
+
+        opacity: .85;
+
+    }
+
+}
+
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+</style>
+
+
+""",
+    unsafe_allow_html=True,
+)
+
 
 routes[page]()
 

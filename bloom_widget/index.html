@@ -1211,6 +1211,1000 @@ details {
 
 </style>
 
+
+
+<style>
+
+/* MOODBLOOM_RESPONSIVE_WIDGET_V1 */
+
+*,
+*::before,
+*::after {
+
+    box-sizing: border-box;
+
+}
+
+html,
+body {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+body {
+
+    -webkit-text-size-adjust: 100%;
+
+}
+
+#dashboard {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+
+    padding: 3px;
+
+}
+
+button,
+input,
+select,
+textarea {
+
+    max-width: 100%;
+
+    min-width: 0;
+
+}
+
+button {
+
+    touch-action: manipulation;
+
+    cursor: pointer;
+
+}
+
+.layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.12fr)
+        minmax(0, 1fr)
+        minmax(0, .9fr);
+
+    align-items: start;
+
+    gap: 14px;
+
+}
+
+.layout > *,
+.stack,
+.card,
+.garden,
+.stat,
+.field {
+
+    min-width: 0;
+
+}
+
+.card {
+
+    width: 100%;
+
+    padding: 16px;
+
+    border-radius: 22px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.card-title {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+}
+
+.card-title h2 {
+
+    min-width: 0;
+
+    line-height: 1.4;
+
+}
+
+.stack {
+
+    display: grid;
+
+    gap: 12px;
+
+}
+
+.top {
+
+    width: 100%;
+
+    min-height: 110px;
+
+    padding: 18px 21px;
+
+}
+
+.top h1 {
+
+    font-size: clamp(22px, 3vw, 30px);
+
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+
+}
+
+.top p {
+
+    line-height: 1.5;
+
+}
+
+.sound {
+
+    min-height: 44px;
+
+}
+
+.mood-picker {
+
+    display: grid;
+
+    width: 100%;
+
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+
+    justify-items: center;
+
+    gap: 12px 6px;
+
+    padding: 14px 10px;
+
+}
+
+.mood {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 100%;
+
+    max-width: 56px;
+
+    min-width: 0;
+
+    height: auto;
+
+    min-height: 0;
+
+    padding: 0;
+
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    font-size: clamp(18px, 2.3vw, 29px);
+
+}
+
+.mood span {
+
+    line-height: 1;
+
+}
+
+#moodText {
+
+    text-align: center;
+
+    margin: 13px 0;
+
+}
+
+.field {
+
+    width: 100%;
+
+    margin: 12px 0;
+
+}
+
+.field label {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 7px;
+
+    flex-wrap: wrap;
+
+}
+
+input[type="range"] {
+
+    width: 100%;
+
+    min-height: 32px;
+
+}
+
+select,
+input[type="date"],
+textarea {
+
+    width: 100%;
+
+    min-height: 44px;
+
+    padding: 10px;
+
+    border-radius: 13px;
+
+}
+
+.primary {
+
+    width: 100%;
+
+    min-height: 47px;
+
+}
+
+.pet-wrap {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    height: auto;
+
+    min-height: 220px;
+
+}
+
+#pet {
+
+    width: 100%;
+
+    max-width: 290px;
+
+    margin: 0 auto;
+
+}
+
+#pet svg {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 270px;
+
+    height: auto;
+
+    margin: 0 auto;
+
+}
+
+#flowerType {
+
+    font-size: clamp(19px, 2.4vw, 24px);
+
+    text-align: center;
+
+}
+
+#meaning,
+#petMessage {
+
+    text-align: center;
+
+    line-height: 1.6;
+
+}
+
+.progress {
+
+    width: 100%;
+
+}
+
+.care-buttons {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    width: 100%;
+
+    gap: 8px;
+
+}
+
+.care-buttons button {
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 62px;
+
+    padding: 9px 4px;
+
+    font-size: 12px;
+
+}
+
+.care-buttons span {
+
+    display: block;
+
+    font-size: 23px;
+
+}
+
+.history {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(7, minmax(0, 1fr));
+
+    gap: 4px;
+
+    width: 100%;
+
+}
+
+.history > * {
+
+    min-width: 0;
+
+    text-align: center;
+
+}
+
+.history-face {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 35px;
+
+    font-size: 19px;
+
+}
+
+.history-day {
+
+    font-size: 11px;
+
+    text-align: center;
+
+}
+
+.activity-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+}
+
+.activity-actions button {
+
+    flex: 1 1 90px;
+
+    min-height: 44px;
+
+    white-space: normal;
+
+}
+
+#activityText {
+
+    height: auto;
+
+    line-height: 1.6;
+
+}
+
+.stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+
+    margin-top: 14px;
+
+}
+
+.stat {
+
+    width: 100%;
+
+    padding: 15px;
+
+    border-radius: 19px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.stat strong {
+
+    font-size: clamp(19px, 2.4vw, 24px);
+
+}
+
+
+/* TABLET */
+
+@media(max-width: 930px) {
+
+    .layout {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+
+    }
+
+    .stack {
+
+        grid-column: 1 / -1;
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 10px;
+
+    }
+
+    .card {
+
+        padding: 15px;
+
+    }
+
+    .mood {
+
+        font-size: clamp(21px, 3.4vw, 28px);
+
+    }
+
+    .history {
+
+        gap: 2px;
+
+    }
+
+    .history-face {
+
+        font-size: 17px;
+
+    }
+
+    #pet svg {
+
+        max-width: 260px;
+
+    }
+
+    .sakura {
+
+        opacity: .5;
+
+    }
+
+}
+
+
+/* SMALL TABLET */
+
+@media(max-width: 780px) {
+
+    .stack {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .stack .quote {
+
+        grid-column: 1 / -1;
+
+    }
+
+}
+
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+
+    #dashboard {
+
+        padding: 2px;
+
+    }
+
+    .layout {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 14px;
+
+    }
+
+    .stack {
+
+        grid-column: auto;
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 14px;
+
+    }
+
+    .stack .quote {
+
+        grid-column: auto;
+
+    }
+
+    .card {
+
+        padding: 17px;
+
+        border-radius: 21px;
+
+    }
+
+    .card-title {
+
+        margin-bottom: 14px;
+
+    }
+
+    h2 {
+
+        font-size: 17px;
+
+    }
+
+    h3 {
+
+        font-size: 16px;
+
+    }
+
+    .top {
+
+        display: flex;
+
+        flex-wrap: wrap;
+
+        gap: 10px;
+
+        min-height: 105px;
+
+        padding: 16px;
+
+        border-radius: 20px;
+
+    }
+
+    .top > div {
+
+        max-width: 100%;
+
+        min-width: 0;
+
+        flex: 1 1 190px;
+
+    }
+
+    .top h1 {
+
+        font-size: 23px;
+
+    }
+
+    .top p {
+
+        font-size: 13px;
+
+    }
+
+    .sound {
+
+        position: relative;
+
+        inset: auto;
+
+        padding: 8px 12px;
+
+        font-size: 12px;
+
+    }
+
+    .sakura {
+
+        width: 165px;
+
+        right: -25px;
+
+        opacity: .3;
+
+    }
+
+    .mood-picker {
+
+        grid-template-columns:
+            repeat(6, minmax(0, 1fr));
+
+        gap: 13px 7px;
+
+        padding: 15px 10px;
+
+    }
+
+    .mood {
+
+        font-size: clamp(21px, 6.5vw, 31px);
+
+    }
+
+    .mood.selected {
+
+        transform: scale(1.05);
+
+    }
+
+    #moodText {
+
+        font-size: 16px;
+
+    }
+
+    .field {
+
+        margin: 15px 0;
+
+    }
+
+    .field label {
+
+        font-size: 14px;
+
+    }
+
+    .field output {
+
+        font-size: 13px;
+
+    }
+
+    input[type="range"] {
+
+        min-height: 38px;
+
+    }
+
+    select,
+    input[type="date"],
+    textarea {
+
+        font-size: 16px;
+
+    }
+
+    .primary {
+
+        min-height: 49px;
+
+        font-size: 15px;
+
+    }
+
+    .pet-wrap {
+
+        min-height: 230px;
+
+    }
+
+    #pet svg {
+
+        width: 100%;
+
+        max-width: 275px;
+
+    }
+
+    #flowerType {
+
+        font-size: 23px;
+
+    }
+
+    #meaning {
+
+        font-size: 13px;
+
+    }
+
+    #petMessage {
+
+        font-size: 14px;
+
+        min-height: 0;
+
+    }
+
+    .care-buttons button {
+
+        font-size: 13px;
+
+        min-height: 67px;
+
+    }
+
+    .care-buttons span {
+
+        font-size: 25px;
+
+    }
+
+    .history {
+
+        gap: 5px;
+
+    }
+
+    .history-face {
+
+        min-height: 42px;
+
+        font-size: 23px;
+
+    }
+
+    .history-day {
+
+        font-size: 12px;
+
+    }
+
+    #activityName {
+
+        font-size: 20px;
+
+    }
+
+    #activityText {
+
+        font-size: 14px;
+
+    }
+
+    .activity-actions button {
+
+        font-size: 14px;
+
+    }
+
+    .quote p {
+
+        font-size: 14px;
+
+        line-height: 1.7;
+
+    }
+
+    .stats {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+
+    }
+
+    .stat:last-child {
+
+        grid-column: 1 / -1;
+
+    }
+
+}
+
+
+/* SMALL PHONES */
+
+@media(max-width: 420px) {
+
+    .card {
+
+        padding: 14px;
+
+    }
+
+    .mood-picker {
+
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+
+        gap: 13px 10px;
+
+        padding: 14px 12px;
+
+    }
+
+    .mood {
+
+        max-width: 55px;
+
+        font-size: 27px;
+
+    }
+
+    .history-face {
+
+        font-size: 19px;
+
+        min-height: 35px;
+
+    }
+
+    .history-day {
+
+        font-size: 10px;
+
+    }
+
+    .care-buttons {
+
+        gap: 6px;
+
+    }
+
+    .care-buttons button {
+
+        font-size: 12px;
+
+    }
+
+    #pet svg {
+
+        max-width: 235px;
+
+    }
+
+}
+
+
+@media(max-width: 350px) {
+
+    .stats {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+    }
+
+    .stat:last-child {
+
+        grid-column: auto;
+
+    }
+
+}
+
+
+/* TOUCHSCREEN SUPPORT */
+
+@media(hover: none) and (pointer: coarse) {
+
+    .mood:hover:not(:disabled) {
+
+        transform: none;
+
+    }
+
+    button:active {
+
+        opacity: .85;
+
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+
+    outline: 3px solid #9569b4;
+
+    outline-offset: 3px;
+
+}
+
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
+
+</style>
+
+
 </head>
 
 <body>
