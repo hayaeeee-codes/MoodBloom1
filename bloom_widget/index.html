@@ -1,0 +1,3006 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --ink: #24272b;
+    --muted: #565e55;
+    --pink: #f7cef3;
+    --green: #ddef72;
+    --lavender: #e9ddff;
+    --blue: #d9eef9;
+    --peach: #ffe1d0;
+    --line: #e7e9e5;
+}
+
+body {
+    margin: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 14px;
+}
+
+button, select, input {
+    font: inherit;
+    color: var(--ink);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease,
+        background .18s ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 13px #2a382019;
+}
+
+button:active:not(:disabled) {
+    transform: scale(.95);
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #73509b;
+    outline-offset: 3px;
+}
+
+button, select {
+    min-height: 42px;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+h1 {
+    font-size: clamp(23px, 3vw, 29px);
+    letter-spacing: -.9px;
+}
+
+h2 {
+    font-size: 17px;
+    letter-spacing: -.3px;
+}
+
+h3 {
+    font-size: 15px;
+}
+
+p {
+    line-height: 1.5;
+}
+
+small {
+    color: #51584e;
+    font-size: 12px;
+}
+
+#dashboard {
+    padding: 4px 3px 12px;
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 19px;
+}
+
+.top p {
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.sound {
+    background: #f4f4f1;
+    border: 1px solid #e4e7df;
+    border-radius: 30px;
+    font-weight: 700;
+    padding: 10px 15px;
+    white-space: nowrap;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0,1.04fr)
+        minmax(0,1.06fr)
+        minmax(0,.94fr);
+    gap: 15px;
+    align-items: start;
+}
+
+.card {
+    border: 1px solid var(--line);
+    border-radius: 25px;
+    background: white;
+    padding: 18px;
+    min-width: 0;
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.chip {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    font-size: 11px;
+    padding: 7px 10px;
+    font-weight: bold;
+    background: #f1f3ec;
+}
+
+.pink-chip {
+    background: #f9d9ef;
+}
+
+.mood-picker {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.mood {
+    width: 19%;
+    min-width: 0;
+    aspect-ratio: 1;
+    border-radius: 15px;
+    font-size: clamp(19px, 2.2vw, 26px);
+    border: 2px solid transparent;
+    padding: 3px;
+    display: grid;
+    place-items: center;
+}
+
+.mood:nth-child(1) { background: #e5d8f9; }
+.mood:nth-child(2) { background: #d7eafa; }
+.mood:nth-child(3) { background: #f9eac9; }
+.mood:nth-child(4) { background: #fbd6e8; }
+.mood:nth-child(5) { background: #e6f48d; }
+
+.mood.selected {
+    border-color: #475736;
+    transform: translateY(-4px);
+    box-shadow: 0 5px 0 #dce4d0;
+}
+
+#moodText {
+    font-size: 13px;
+    text-align: center;
+    margin: 12px 0 15px;
+    font-weight: bold;
+    color: #495641;
+}
+
+.field {
+    margin: 14px 0;
+}
+
+.field label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.field output {
+    color: #47563c;
+    background: #f1f4eb;
+    padding: 4px 8px;
+    border-radius: 8px;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: #779240;
+    margin: 3px 0;
+    cursor: pointer;
+}
+
+#stress {
+    accent-color: #b76087;
+}
+
+#sleep {
+    accent-color: #8064b4;
+}
+
+select, input[type=date] {
+    width: 100%;
+    background: #f8f9f6;
+    border: 1px solid #d9dfd3;
+    border-radius: 13px;
+    padding: 10px;
+    min-width: 0;
+}
+
+details {
+    margin: 8px 0 13px;
+}
+
+summary {
+    cursor: pointer;
+    color: #475d36;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 8px 0;
+}
+
+.primary {
+    width: 100%;
+    padding: 13px 10px;
+    border-radius: 25px;
+    font-weight: bold;
+    background: linear-gradient(
+        100deg, #ddef72, #f8d6e9
+    );
+    min-height: 47px;
+    color: #293022;
+}
+
+.garden {
+    background: linear-gradient(
+        148deg, #fbd6f5, #eddcfc 55%, #e1efd8
+    );
+    border: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.garden .card-title {
+    margin-bottom: 1px;
+}
+
+.pet-wrap {
+    height: 250px;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+#pet {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border-radius: 20px;
+    background: transparent;
+    display: grid;
+    place-items: center;
+}
+
+#pet:hover {
+    box-shadow: none;
+}
+
+#pet svg {
+    width: 100%;
+    max-width: 285px;
+    height: 245px;
+    overflow: visible;
+}
+
+#plant {
+    transform-origin: 150px 211px;
+    animation: dance 4s ease-in-out infinite;
+}
+
+@keyframes dance {
+    0%,100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+}
+
+#flowerFace {
+    transform-origin: 150px 85px;
+    animation: breathe 3.5s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+#eyes {
+    transform-origin: 150px 85px;
+    animation: blink 5s infinite;
+}
+
+@keyframes blink {
+    0%,92%,96%,100% { transform: scaleY(1); }
+    94% { transform: scaleY(.08); }
+}
+
+.bounce {
+    animation: bounce .55s ease;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    35% { transform: translateY(-15px) rotate(3deg); }
+    65% { transform: translateY(3px) rotate(-2deg); }
+}
+
+.spark {
+    position: absolute;
+    font-size: 22px;
+    pointer-events: none;
+    animation: float 3s ease-in-out infinite;
+    color: #9a682e;
+}
+
+.s1 { left: 10%; top: 20%; }
+.s2 { right: 12%; top: 26%; animation-delay: .8s; }
+.s3 { left: 12%; bottom: 22%; animation-delay: 1.6s; }
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-9px) rotate(10deg); }
+}
+
+#flowerType {
+    text-align: center;
+    font-weight: bold;
+    font-size: 15px;
+    margin-top: -5px;
+}
+
+#petMessage {
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.45;
+    min-height: 36px;
+    color: #554462;
+    padding: 4px 0;
+}
+
+.growth-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 10px 0 6px;
+}
+
+.progress {
+    height: 9px;
+    background: #ffffffbc;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#growth {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #7aa65e, #b1c83a);
+    border-radius: 20px;
+    transition: width .65s ease;
+}
+
+.care-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.care-buttons button {
+    background: #ffffffc9;
+    border-radius: 17px;
+    padding: 9px 3px;
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 0;
+}
+
+.care-buttons span {
+    display: block;
+    font-size: 21px;
+    margin-bottom: 3px;
+}
+
+.stack {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+
+.history {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0,1fr));
+    gap: 5px;
+}
+
+.history-day {
+    text-align: center;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.history-face {
+    display: grid;
+    place-items: center;
+    font-size: clamp(15px,1.5vw,20px);
+    min-height: 35px;
+    border-radius: 11px;
+    margin-bottom: 7px;
+}
+
+.activity {
+    background: #e8efb0;
+    border-color: #e8efb0;
+}
+
+.activity-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    font-size: 30px;
+    background: #ffffffb0;
+    border-radius: 18px;
+    margin-bottom: 12px;
+}
+
+#activityName {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+#activityText {
+    font-size: 13px;
+    min-height: 58px;
+    margin-bottom: 12px;
+}
+
+.activity-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.activity-actions button {
+    flex: 1;
+    border-radius: 17px;
+    padding: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    background: white;
+}
+
+#openActivity {
+    background: #34472e;
+    color: #fff;
+}
+
+.quote {
+    background: #f8e4ed;
+    border: none;
+}
+
+.quote p {
+    color: #664053;
+    font-size: 14px;
+    margin: 8px 0 0;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 14px;
+    margin-top: 15px;
+}
+
+.stat {
+    border-radius: 20px;
+    padding: 16px;
+    min-height: 92px;
+}
+
+.stat:nth-child(1) { background: #e6dcfa; }
+.stat:nth-child(2) { background: #dff0f9; }
+.stat:nth-child(3) { background: #fce4d5; }
+
+.stat strong {
+    display: block;
+    font-size: 24px;
+    line-height: 1.25;
+    margin-top: 8px;
+}
+
+.stat small {
+    font-weight: bold;
+    color: #42483e;
+}
+
+#notice {
+    min-height: 22px;
+    padding: 5px;
+    color: #3c5c30;
+    font-weight: bold;
+    text-align: center;
+    font-size: 13px;
+}
+
+.floating-item {
+    position: absolute;
+    top: 16px;
+    font-size: 24px;
+    pointer-events: none;
+    z-index: 9;
+}
+
+@media(max-width: 940px) {
+    .layout {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .stack {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+}
+
+@media(max-width: 620px) {
+    .layout {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .stack {
+        grid-column: auto;
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .stats {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .stat:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .top {
+        align-items: flex-start;
+    }
+
+    .sound {
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    .card {
+        padding: 16px;
+        border-radius: 20px;
+    }
+
+    .mood {
+        max-width: 65px;
+        font-size: 26px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+
+<style>
+
+:root {
+    --ink: #382d46;
+    --muted: #665674;
+    --line: #eee4ee;
+}
+
+body {
+    color: #382d46;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    font-size: 13px;
+}
+
+#dashboard {
+    padding: 1px 3px 8px;
+}
+
+.top {
+    position: relative;
+    border-radius: 21px;
+    padding: 17px 19px;
+    min-height: 106px;
+
+    background:
+        radial-gradient(
+            circle at 80% 50%,
+            #f7d4e9 0%,
+            transparent 39%
+        ),
+        linear-gradient(
+            115deg,
+            #fff9fb,
+            #f4eafa,
+            #eae3f9
+        );
+
+    overflow: hidden;
+    margin-bottom: 9px;
+}
+
+.top h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(22px, 3vw, 29px);
+    font-weight: 500;
+    letter-spacing: -.6px;
+    color: #543d69;
+}
+
+.top p {
+    color: #685372;
+    font-size: 13px;
+}
+
+.top > div {
+    z-index: 2;
+    max-width: 72%;
+}
+
+.sound {
+    z-index: 3;
+    background: #ffffffd9;
+    color: #604973;
+    border: 1px solid #eee1f2;
+    min-height: 38px;
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+#notice {
+    min-height: 12px;
+    padding: 2px;
+    font-size: 12px;
+}
+
+#notice:empty {
+    display: none;
+}
+
+.layout {
+    grid-template-columns:
+        minmax(0,1.12fr)
+        minmax(0,1fr)
+        minmax(0,.9fr);
+    gap: 12px;
+}
+
+.card {
+    padding: 15px;
+    border-radius: 21px;
+    border: 1px solid #eee3ef;
+    box-shadow:
+        0 5px 14px #9173a40a,
+        inset 0 1px 0 #fff;
+    background: #fffdfb;
+}
+
+.card-title {
+    margin-bottom: 11px;
+}
+
+h2 {
+    font-size: 16px;
+    letter-spacing: -.3px;
+}
+
+h3 {
+    font-size: 14px;
+}
+
+.card-title h2 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.number-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: #ead9f8;
+    color: #72509a;
+    font-size: 12px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.chip {
+    background: #f0e5f9;
+    color: #62467a;
+    font-size: 11px;
+    padding: 6px 9px;
+}
+
+.mood-picker {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0,1fr));
+    justify-content: center;
+    align-items: center;
+    gap: 9px 5px;
+    padding: 12px 8px;
+    margin: 10px 0 0;
+
+    border-radius: 18px;
+
+    background:
+        radial-gradient(
+            ellipse at 10% 15%,
+            #d5eefb,
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 86% 83%,
+            #f9d4ec,
+            transparent 60%
+        ),
+        linear-gradient(
+            115deg,
+            #ebdffb,
+            #faf0f7
+        );
+}
+
+.mood {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+    border: 2px solid #ffffffdd;
+
+    display: grid;
+    place-items: center;
+
+    padding: 0;
+    position: relative;
+
+    font-size: clamp(19px, 2.35vw, 28px);
+
+    box-shadow:
+        inset 0 3px 5px #ffffffaa,
+        inset 0 -3px 5px #80609017,
+        0 3px 4px #6b51731a;
+
+    transition:
+        transform .22s ease,
+        box-shadow .22s ease;
+}
+
+.mood span {
+    line-height: 1;
+    filter: drop-shadow(0 2px 2px #63426020);
+}
+
+.mood:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 5px 10px #8e66b838;
+}
+
+.mood.selected {
+    border: 2px solid white;
+    outline: 2px solid #a376c5;
+    outline-offset: 2px;
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px #9569b435;
+    z-index: 2;
+}
+
+.mood.selected::after {
+    content: "✓";
+    display: grid;
+    place-items: center;
+
+    position: absolute;
+    bottom: -6px;
+    right: -3px;
+
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #8b63b3;
+    color: white;
+    border: 1px solid white;
+
+    font-size: 11px;
+    font-weight: bold;
+}
+
+#moodText {
+    color: #714f8f;
+    font-size: 14px;
+    margin: 10px 0 8px;
+}
+
+.field {
+    margin: 10px 0;
+}
+
+.field label {
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+.field output {
+    font-size: 11px;
+    background: #f3e9fb;
+    color: #5e4477;
+}
+
+input[type=range] {
+    accent-color: #a17bc4;
+}
+
+#stress {
+    accent-color: #d48aae;
+}
+
+#sleep {
+    accent-color: #728fc1;
+}
+
+select, input[type=date] {
+    padding: 8px;
+    border-radius: 12px;
+    min-height: 39px;
+    border-color: #dfd1e7;
+    color: #493756;
+    background: #fffcff;
+}
+
+.primary {
+    background: linear-gradient(
+        105deg,
+        #805ba8,
+        #9d6496
+    );
+
+    border-radius: 18px;
+    color: white;
+    min-height: 43px;
+    padding: 10px;
+    font-size: 14px;
+}
+
+summary {
+    color: #70508d;
+    font-size: 12px;
+}
+
+details {
+    margin: 5px 0;
+}
+
+.garden {
+    background:
+        radial-gradient(
+            circle at 46% 34%,
+            #fff8fa 0%,
+            transparent 48%
+        ),
+        linear-gradient(
+            160deg,
+            #f9dceb,
+            #e9dcf9 60%,
+            #dcefea
+        );
+
+    border: 1px solid #ffffffce;
+}
+
+.pet-wrap {
+    height: 222px;
+}
+
+#pet svg {
+    height: 217px;
+    max-width: 257px;
+}
+
+#flowerType {
+    margin: 4px 0 3px;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    color: #583f70;
+}
+
+#meaning {
+    text-align: center;
+    color: #79588c;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+#petMessage {
+    color: #5a4866;
+    font-size: 12px;
+    min-height: 36px;
+}
+
+.growth-header {
+    margin-top: 7px;
+}
+
+.progress {
+    height: 8px;
+}
+
+#growth {
+    background: linear-gradient(
+        90deg,
+        #ad8bd0,
+        #eb9ac4
+    );
+}
+
+.care-buttons {
+    margin-top: 11px;
+}
+
+.care-buttons button {
+    background: #ffffffc9;
+    color: #574269;
+    border: 1px solid #ffffff;
+    box-shadow: 0 3px 7px #80629c12;
+    border-radius: 15px;
+    font-size: 11px;
+}
+
+.care-buttons span {
+    font-size: 20px;
+}
+
+.stack {
+    gap: 11px;
+}
+
+.stack section:first-child {
+    background: linear-gradient(
+        125deg,
+        #f4ecfd,
+        #e9f5fc
+    );
+}
+
+.history {
+    gap: 4px;
+}
+
+.history-face {
+    min-height: 31px;
+    border-radius: 12px;
+    font-size: 19px;
+    box-shadow: inset 0 2px 3px #ffffff99;
+}
+
+.history-day {
+    font-size: 10px;
+    color: #655571;
+}
+
+.activity {
+    background: linear-gradient(
+        145deg,
+        #dff3ea,
+        #e5edf9,
+        #f6e5f4
+    );
+}
+
+.activity-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 26px;
+    border-radius: 15px;
+    margin-bottom: 9px;
+}
+
+#activityName {
+    font-size: 18px;
+    color: #473557;
+}
+
+#activityText {
+    min-height: 44px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #574b60;
+}
+
+#openActivity {
+    background: #79549a;
+}
+
+.activity-actions button {
+    font-size: 12px;
+    border-radius: 14px;
+}
+
+.quote {
+    background: linear-gradient(
+        115deg,
+        #fff1dd,
+        #fce4ef
+    );
+}
+
+.quote p {
+    font-size: 13px;
+    color: #68495c;
+}
+
+.stats {
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.stat {
+    min-height: 78px;
+    padding: 13px 16px;
+    border-radius: 18px;
+}
+
+.stat:nth-child(1) {
+    background: linear-gradient(110deg,#e7dcfa,#f4eafb);
+}
+
+.stat:nth-child(2) {
+    background: linear-gradient(110deg,#d9effa,#e9f6fa);
+}
+
+.stat:nth-child(3) {
+    background: linear-gradient(110deg,#fbe1e9,#fff0e0);
+}
+
+.stat strong {
+    font-size: 22px;
+    margin-top: 5px;
+}
+
+.stat small {
+    color: #594666;
+}
+
+.sakura {
+    position: absolute;
+    width: 285px;
+    height: 150px;
+    top: -20px;
+    right: 27px;
+    opacity: .69;
+    pointer-events: none;
+}
+
+.sakura-petal {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: petal-drift 6s ease-in-out infinite;
+}
+
+@keyframes petal-drift {
+    0%,100% { transform: translate(0,0) rotate(0); }
+    50% { transform: translate(-9px,7px) rotate(16deg); }
+}
+
+@media(max-width: 930px) {
+    .layout {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .stack {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .mood {
+        font-size: 25px;
+    }
+}
+
+@media(max-width: 650px) {
+    .layout {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .stack {
+        grid-column: auto;
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .top {
+        min-height: 96px;
+        padding: 13px;
+    }
+
+    .top h1 {
+        font-size: 23px;
+    }
+
+    .top p {
+        font-size: 12px;
+    }
+
+    .sakura {
+        width: 175px;
+        right: -30px;
+        opacity: .33;
+    }
+
+    .sound {
+        font-size: 11px;
+        padding: 7px;
+    }
+
+    .mood-picker {
+        gap: 12px 8px;
+    }
+
+    .mood {
+        font-size: clamp(22px, 7vw, 31px);
+    }
+
+    .stats {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .stat:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main id="dashboard">
+    <div class="top">
+<svg class="sakura" viewBox="0 0 300 160"
+     aria-hidden="true">
+
+    <defs>
+        <g id="sakuraFlower">
+            <g fill="#fff0f6" stroke="#b77d9a"
+               stroke-width="1.2">
+
+                <ellipse cy="-10" rx="7" ry="11"/>
+
+                <ellipse cy="-10" rx="7" ry="11"
+                         transform="rotate(72)"/>
+
+                <ellipse cy="-10" rx="7" ry="11"
+                         transform="rotate(144)"/>
+
+                <ellipse cy="-10" rx="7" ry="11"
+                         transform="rotate(216)"/>
+
+                <ellipse cy="-10" rx="7" ry="11"
+                         transform="rotate(288)"/>
+            </g>
+
+            <circle r="4" fill="#e6a477"/>
+
+            <circle cx="-4" cy="-5" r="1.3"
+                    fill="#b76b89"/>
+
+            <circle cx="5" cy="-3" r="1.3"
+                    fill="#b76b89"/>
+        </g>
+    </defs>
+
+    <path d="M309 14 Q251 26 233 72
+             Q208 113 129 122
+             Q94 137 47 132"
+          fill="none"
+          stroke="#947089"
+          stroke-width="3"
+          stroke-linecap="round"/>
+
+    <path d="M252 45 Q221 24 189 31
+             M215 93 Q180 69 159 62
+             M153 118 Q127 91 106 93
+             M239 65 Q262 86 267 115"
+          fill="none"
+          stroke="#a88094"
+          stroke-width="1.9"
+          stroke-linecap="round"/>
+
+    <use href="#sakuraFlower"
+         transform="translate(189 31) rotate(23)"/>
+
+    <use href="#sakuraFlower"
+         transform="translate(223 43) scale(.78)"/>
+
+    <use href="#sakuraFlower"
+         transform="translate(166 68) rotate(-12)"/>
+
+    <use href="#sakuraFlower"
+         transform="translate(199 92) scale(.77)"/>
+
+    <use href="#sakuraFlower"
+         transform="translate(111 95) scale(.85)"/>
+
+    <use href="#sakuraFlower"
+         transform="translate(144 118) rotate(18)"/>
+
+    <use href="#sakuraFlower"
+         transform="translate(84 130) scale(.70)"/>
+
+    <use href="#sakuraFlower"
+         transform="translate(267 110) scale(.93)"/>
+
+    <g fill="#f4aecf">
+        <ellipse class="sakura-petal"
+                 cx="54" cy="69" rx="4" ry="8"/>
+
+        <ellipse class="sakura-petal"
+                 cx="91" cy="43" rx="3" ry="6"
+                 style="animation-delay:1.5s"/>
+
+        <ellipse class="sakura-petal"
+                 cx="27" cy="115" rx="4" ry="7"
+                 style="animation-delay:2.8s"/>
+    </g>
+</svg>
+
+        <div>
+            <h1 id="greeting">Hello, friend ☀️</h1>
+            <p>Every feeling has a place to bloom.</p>
+        </div>
+
+        <button id="sound" class="sound" aria-pressed="false">
+            🔇 Sound off
+        </button>
+    </div>
+
+    <div id="notice" role="status" aria-live="polite"></div>
+
+    <div class="layout">
+
+        <section class="card">
+            <div class="card-title">
+                <h2><span class="number-badge">01</span>Mood stickers</h2>
+                <span class="chip">♡ Just for you</span>
+            </div>
+
+            <p>How are you feeling?</p>
+
+            <div class="mood-picker" id="moodPicker"
+             role="group" aria-label="Select your emotion">
+        </div>
+
+        <div id="moodText">Feeling okay</div>
+
+            <div class="field">
+                <label for="energy">
+                    ⚡ Energy
+                    <output id="energyValue"></output>
+                </label>
+                <input type="range" id="energy"
+                       min="1" max="10" value="5">
+            </div>
+
+            <div class="field">
+                <label for="stress">
+                    🍃 Stress
+                    <output id="stressValue"></output>
+                </label>
+                <input type="range" id="stress"
+                       min="1" max="10" value="5">
+            </div>
+
+            <div class="field">
+                <label for="sleep">
+                    🌙 Sleep
+                    <output id="sleepValue"></output>
+                </label>
+                <input type="range" id="sleep"
+                       min="0" max="24" step=".5" value="7">
+            </div>
+
+            <details>
+                <summary>More check-in details</summary>
+
+                <div class="field">
+                    <label for="social">
+                        💬 Social interaction
+                        <output id="socialValue"></output>
+                    </label>
+                    <input type="range" id="social"
+                           min="1" max="10" value="5">
+                </div>
+
+                <div class="field">
+                    <label for="free_time">
+                        🕑 Free time
+                        <output id="free_timeValue"></output>
+                    </label>
+                    <input type="range" id="free_time"
+                           min="5" max="240" step="5" value="30">
+                </div>
+
+                <div class="field">
+                    <label for="day">Check-in date</label>
+                    <input type="date" id="day">
+                </div>
+            </details>
+
+            <div class="field">
+                <label for="preference">What sounds nice?</label>
+
+                <select id="preference">
+                    <option>Surprise me</option>
+                    <option>Reading</option>
+                    <option>Drawing</option>
+                    <option>Music</option>
+                    <option>Movies</option>
+                    <option>Food</option>
+                    <option>Exercise</option>
+                    <option>Games</option>
+                    <option>Relax</option>
+                </select>
+            </div>
+
+            <button id="save" class="primary">
+                Save my mood ♡
+            </button>
+        </section>
+
+        <section class="card garden">
+            <div class="card-title">
+                <h2 id="petName">My garden</h2>
+                <span class="chip pink-chip" id="stage">Sprout</span>
+            </div>
+
+            <div class="pet-wrap" id="petWrap">
+                <span class="spark s1" aria-hidden="true">✦</span>
+                <span class="spark s2" aria-hidden="true">✧</span>
+                <span class="spark s3" aria-hidden="true">✦</span>
+
+                <button id="pet"
+                        aria-label="Play with your flower"></button>
+            </div>
+
+            <div id="flowerType">White daisy</div>
+    <div id="meaning">Simplicity & fresh beginnings</div>
+
+            <p id="petMessage">
+                A little care makes me grow!
+            </p>
+
+            <div class="growth-header">
+                <span>Growth</span>
+                <span id="growthText">0%</span>
+            </div>
+
+            <div class="progress"
+                 role="progressbar"
+                 aria-label="Flower growth"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="0"
+                 id="growthTrack">
+                <div id="growth"></div>
+            </div>
+
+            <div class="care-buttons">
+                <button data-care="water">
+                    <span>💧</span>Water
+                </button>
+
+                <button data-care="sunlight">
+                    <span>☀️</span>Sunlight
+                </button>
+
+                <button data-care="food">
+                    <span>🌱</span>Food
+                </button>
+            </div>
+
+            <p style="font-size:11px;text-align:center;
+                      margin-top:10px;color:#51465c">
+                After a week without care, your flower rests.
+                Bring it back whenever you're ready.
+            </p>
+        </section>
+
+        <aside class="stack">
+
+            <section class="card">
+                <div class="card-title">
+                    <h2><span class="number-badge">03</span>This week</h2>
+                    <span class="chip">7 days</span>
+                </div>
+                <div class="history" id="history"></div>
+            </section>
+
+            <section class="card activity">
+                <div class="card-title">
+                    <h2><span class="number-badge">04</span>For you</h2>
+                    <span>✦</span>
+                </div>
+
+                <div class="activity-icon" id="activityIcon">🎨</div>
+
+                <div id="activityName">Drawing</div>
+                <p id="activityText">Try a little creative break.</p>
+
+                <div class="activity-actions">
+                    <button id="openActivity">Explore ↗</button>
+                    <button id="surprise">🎲 Surprise me</button>
+                </div>
+            </section>
+
+            <section class="card quote">
+                <h3>💌 A little reminder</h3>
+                <p id="quote">
+                    One small moment at a time.
+                </p>
+            </section>
+
+        </aside>
+    </div>
+
+    <section class="stats">
+        <div class="stat">
+            <small>🌙 Last recorded sleep</small>
+            <strong id="sleepStat">—</strong>
+        </div>
+
+        <div class="stat">
+            <small>⚡ Last recorded energy</small>
+            <strong id="energyStat">—</strong>
+        </div>
+
+        <div class="stat">
+            <small>🌷 Days you've checked in</small>
+            <strong id="dayStat">0</strong>
+        </div>
+    </section>
+</main>
+
+<script>
+
+
+function reducedMotion() {
+    return window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+}
+
+let audioContext = null;
+let soundEnabled = false;
+
+function enableAudio() {
+    try {
+        if (!audioContext) {
+            const AudioEngine =
+                window.AudioContext || window.webkitAudioContext;
+
+            if (!AudioEngine) return;
+
+            audioContext = new AudioEngine();
+        }
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume().catch(() => {});
+        }
+    } catch (error) {
+        console.log("Sound is unavailable.");
+    }
+}
+
+function melody(kind = "success") {
+    if (!soundEnabled) return;
+
+    enableAudio();
+
+    if (!audioContext) return;
+
+    const notes = {
+        success: [523, 659, 784, 1047],
+        water: [659, 523, 784],
+        sunlight: [784, 988, 1175],
+        food: [392, 523, 659],
+        surprise: [440, 554, 659, 880],
+        click: [659, 784],
+        victory: [523, 659, 784, 1047, 1319]
+    };
+
+    const sequence = notes[kind] || notes.success;
+
+    sequence.forEach((frequency, index) => {
+        try {
+            const oscillator = audioContext.createOscillator();
+            const volume = audioContext.createGain();
+
+            const start = audioContext.currentTime + index * 0.105;
+
+            oscillator.type = "sine";
+            oscillator.frequency.setValueAtTime(frequency, start);
+
+            volume.gain.setValueAtTime(0.001, start);
+
+            volume.gain.exponentialRampToValueAtTime(
+                0.045, start + 0.025
+            );
+
+            volume.gain.exponentialRampToValueAtTime(
+                0.001, start + 0.32
+            );
+
+            oscillator.connect(volume);
+            volume.connect(audioContext.destination);
+
+            oscillator.start(start);
+            oscillator.stop(start + 0.35);
+
+        } catch (_) {}
+    });
+}
+
+function confetti(amount = 65) {
+    if (reducedMotion()) return;
+
+    const colors = [
+        "#A0B932",
+        "#EA83BA",
+        "#8B69D5",
+        "#F0A43F",
+        "#57ABC7",
+        "#EF7E70"
+    ];
+
+    for (let i = 0; i < amount; i++) {
+        const piece = document.createElement("div");
+
+        piece.setAttribute("aria-hidden", "true");
+
+        Object.assign(piece.style, {
+            position: "fixed",
+            pointerEvents: "none",
+            zIndex: 99999,
+            left: (Math.random() * 100) + "%",
+            top: "-14px",
+            width: (5 + Math.random() * 6) + "px",
+            height: (7 + Math.random() * 9) + "px",
+            borderRadius: Math.random() > 0.5 ? "50%" : "3px",
+            background: colors[
+                Math.floor(Math.random() * colors.length)
+            ]
+        });
+
+        document.body.appendChild(piece);
+
+        const duration = 1300 + Math.random() * 1300;
+        const delay = Math.random() * 450;
+
+        if (piece.animate) {
+            const animation = piece.animate([
+                {
+                    transform: "translate(0, 0) rotate(0deg)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        `translate(${Math.random() * 180 - 90}px, ` +
+                        `${window.innerHeight + 40}px) ` +
+                        `rotate(${360 + Math.random() * 720}deg)`,
+                    opacity: 0.15
+                }
+            ], {
+                duration,
+                delay,
+                easing: "cubic-bezier(.15,.55,.5,1)",
+                fill: "forwards"
+            });
+
+            animation.onfinish = () => piece.remove();
+        }
+
+        setTimeout(() => piece.remove(), duration + delay + 100);
+    }
+}
+
+
+const $ = id => document.getElementById(id);
+
+const labels = [
+    "",
+    "Feeling very low",
+    "Feeling low",
+    "Feeling okay",
+    "Feeling good",
+    "Feeling great"
+];
+
+const flowers = {
+    1: {
+        name: "Lavender blossom",
+        color: "#b496e6",
+        edge: "#8e6bbf",
+        count: 5,
+        width: 28,
+        message: "We can take today slowly.",
+        mouth: "M139 96 Q150 89 161 96"
+    },
+    2: {
+        name: "Blue forget-me-not",
+        color: "#94ccf1",
+        edge: "#5d9bc4",
+        count: 6,
+        width: 25,
+        message: "A little kindness is enough.",
+        mouth: "M139 95 Q150 91 161 95"
+    },
+    3: {
+        name: "White daisy",
+        color: "#fffdf4",
+        edge: "#d9cda4",
+        count: 10,
+        width: 19,
+        message: "One small moment at a time.",
+        mouth: "M139 93 Q150 99 161 93"
+    },
+    4: {
+        name: "Pink cosmos",
+        color: "#f3a0cb",
+        edge: "#cb6c9e",
+        count: 8,
+        width: 22,
+        message: "Look at us growing together!",
+        mouth: "M137 91 Q150 108 163 91"
+    },
+    5: {
+        name: "Golden sunflower",
+        color: "#f8cb4c",
+        edge: "#d59c25",
+        count: 14,
+        width: 13,
+        message: "You bring a little sunshine!",
+        mouth: "M136 90 Q150 111 164 90"
+    }
+};
+
+const faces = ["", "😔", "🙁", "😐", "🙂", "😍"];
+
+const moodColors = [
+    "#f2f3ef",
+    "#e4d6f6",
+    "#d1e8f9",
+    "#fce9c9",
+    "#f9d4e7",
+    "#e2ef8c"
+];
+
+const activities = {
+    Reading: ["📚", "Read five pages or discover a short story."],
+    Drawing: ["🎨", "Draw something tiny using your favorite colors."],
+    Music: ["🎧", "Find a song that fits your mood today."],
+    Movies: ["🎬", "Discover a cozy film or a short animation."],
+    Food: ["🥗", "Find a simple recipe with ingredients you have."],
+    Exercise: ["🌿", "Try a short, comfortable movement break."],
+    Games: ["🎮", "Take a playful break with a little puzzle."],
+    Relax: ["☁️", "Enjoy a quiet moment away from distractions."]
+};
+
+let selectedMood = 3;
+let currentActivity = "Drawing";
+let data = {};
+let initialized = false;
+let busy = false;
+let lastAcknowledgement = "";
+let noticeTimeout;
+let pendingEvent = null;
+
+function notify(text) {
+    $("notice").textContent = text;
+
+    clearTimeout(noticeTimeout);
+
+    noticeTimeout = setTimeout(() => {
+        $("notice").textContent = "";
+    }, 4000);
+}
+
+function post(type, body = {}) {
+    window.parent.postMessage({
+        isStreamlitMessage: true,
+        type,
+        ...body
+    }, "*");
+}
+
+function resize() {
+    const height = Math.ceil(
+        $("dashboard").getBoundingClientRect().height
+    ) + 10;
+
+    post("streamlit:setFrameHeight", {height});
+}
+
+function setBusy(value) {
+    busy = value;
+
+    $("save").disabled = value;
+    $("openActivity").disabled = value;
+
+    document.querySelectorAll("[data-care]").forEach(button => {
+        button.disabled = value;
+    });
+}
+
+function send(action, values = {}) {
+    if (busy) return;
+
+    setBusy(true);
+
+    const token = (
+        Date.now().toString(36) +
+        Math.random().toString(36).slice(2)
+    );
+
+    pendingEvent = {token, action};
+
+    post("streamlit:setComponentValue", {
+        value: {
+            token,
+            action,
+            ...values
+        },
+        dataType: "json"
+    });
+
+    setTimeout(() => {
+        if (pendingEvent && pendingEvent.token === token) {
+            setBusy(false);
+            pendingEvent = null;
+            notify("Still waiting. Check your connection before retrying.");
+        }
+    }, 15000);
+}
+
+
+
+const gardenFlowers = {
+    Happy: {
+        icon: "😄",
+        score: 5,
+        color: "#ffe3a0",
+        name: "Golden sunflower",
+        meaning: "Joy & optimism",
+        message: "Let yourself enjoy this sunny little moment."
+    },
+
+    Loved: {
+        icon: "🥰",
+        score: 5,
+        color: "#fac9df",
+        name: "Pink rose",
+        meaning: "Affection & gratitude",
+        message: "A little love can make an ordinary day special."
+    },
+
+    Excited: {
+        icon: "🤩",
+        score: 5,
+        color: "#ffd2ac",
+        name: "Coral hibiscus",
+        meaning: "Enthusiasm & creativity",
+        message: "What would you like to create today?"
+    },
+
+    Peaceful: {
+        icon: "😌",
+        score: 4,
+        color: "#d8edda",
+        name: "Pink lotus",
+        meaning: "Serenity & balance",
+        message: "Enjoy this peaceful moment at your own pace."
+    },
+
+    Tired: {
+        icon: "😴",
+        score: 3,
+        color: "#d9d0f5",
+        name: "Lavender",
+        meaning: "Rest & quiet",
+        message: "You don't need to finish everything today."
+    },
+
+    Okay: {
+        icon: "😐",
+        score: 3,
+        color: "#fff0ce",
+        name: "White daisy",
+        meaning: "Simplicity & fresh beginnings",
+        message: "An ordinary day can still be special."
+    },
+
+    Sad: {
+        icon: "😢",
+        score: 2,
+        color: "#cce4fa",
+        name: "Forget-me-not",
+        meaning: "Remembrance & connection",
+        message: "It's okay to have a quiet day."
+    },
+
+    Lonely: {
+        icon: "🥺",
+        score: 2,
+        color: "#efd8f7",
+        name: "Pink tulip",
+        meaning: "Care & companionship",
+        message: "You deserve a little warmth today."
+    },
+
+    Anxious: {
+        icon: "😰",
+        score: 2,
+        color: "#d0e8ed",
+        name: "Baby's breath",
+        meaning: "Gentleness & reassurance",
+        message: "Take things one small step at a time."
+    },
+
+    Angry: {
+        icon: "😡",
+        score: 2,
+        color: "#ffc3bb",
+        name: "Red poppy",
+        meaning: "Strength & resilience",
+        message: "Your feelings matter. Give yourself a moment."
+    },
+
+    Stressed: {
+        icon: "😣",
+        score: 2,
+        color: "#f7d9bd",
+        name: "Chamomile",
+        meaning: "Calm & patience",
+        message: "A short pause is allowed."
+    },
+
+    Overwhelmed: {
+        icon: "😵‍💫",
+        score: 1,
+        color: "#d3d5f0",
+        name: "Bluebell",
+        meaning: "Renewal & gentleness",
+        message: "One small thing at a time is enough."
+    }
+};
+
+let selectedEmotion = "Okay";
+
+function petalRing(count, radius, width, height, color, edge) {
+    let result = "";
+
+    for (let i = 0; i < count; i++) {
+        result += `
+            <ellipse
+                cy="${-radius}"
+                rx="${width}"
+                ry="${height}"
+                fill="${color}"
+                stroke="${edge}"
+                stroke-width="1.1"
+                transform="rotate(${i * 360 / count})"
+            />
+        `;
+    }
+
+    return result;
+}
+
+function flowerFace(x, y, size, emotion) {
+    const quiet = ["Tired", "Peaceful"].includes(emotion);
+
+    const sad = [
+        "Sad", "Lonely", "Overwhelmed", "Anxious"
+    ].includes(emotion);
+
+    const eyes = quiet
+        ? `<path d="M-13 -3 Q-8 2 -3 -3
+                    M3 -3 Q8 2 13 -3"
+                 stroke="#49364a" stroke-width="2.4"
+                 fill="none" stroke-linecap="round"/>`
+        : `<ellipse cx="-8" cy="-4" rx="2.7" ry="3.8"
+                    fill="#3e2d3a"/>
+           <ellipse cx="8" cy="-4" rx="2.7" ry="3.8"
+                    fill="#3e2d3a"/>
+           <circle cx="-9" cy="-5.5" r=".9" fill="white"/>
+           <circle cx="7" cy="-5.5" r=".9" fill="white"/>`;
+
+    const brows = emotion === "Angry"
+        ? `<path d="M-14 -12 L-4 -8 M4 -8 L14 -12"
+                 stroke="#543142" stroke-width="2.2"
+                 stroke-linecap="round"/>`
+        : "";
+
+    const mouth = sad
+        ? "M-6 8 Q0 1 6 8"
+        : "M-6 5 Q0 12 6 5";
+
+    return `
+        <g transform="translate(${x} ${y}) scale(${size})">
+            ${eyes}
+            ${brows}
+            <ellipse cx="-15" cy="4" rx="4.5" ry="2.7"
+                     fill="#ef93aa"/>
+            <ellipse cx="15" cy="4" rx="4.5" ry="2.7"
+                     fill="#ef93aa"/>
+            <path d="${mouth}" fill="none"
+                  stroke="#57394a" stroke-width="2.2"
+                  stroke-linecap="round"/>
+        </g>`;
+}
+
+function smallBloom(x, y, color, center, size = 1) {
+    return `
+        <g transform="translate(${x} ${y}) scale(${size})">
+            ${petalRing(5, 10, 8, 12, color, "#9d86b3")}
+            <circle r="6" fill="${center}"/>
+        </g>`;
+}
+
+function drawSpecies(emotion) {
+    let s = "";
+
+    if (emotion === "Happy") {
+        s += `
+            <g transform="translate(150 83)">
+                ${petalRing(18, 40, 10, 27,
+                    "#ffc94e", "#d69131")}
+
+                <g transform="rotate(10)">
+                    ${petalRing(18, 34, 8, 20,
+                        "#ffdc72", "#eab447")}
+                </g>
+
+                <circle r="32" fill="#99623c"/>
+                <circle r="25" fill="#f2be76"/>
+            </g>
+            ${flowerFace(150,83,1.2,emotion)}
+        `;
+    }
+
+    else if (emotion === "Loved") {
+        s += `
+            <g transform="translate(150 85)">
+                ${petalRing(7, 23, 27, 31,
+                    "#e987aa", "#b9608c")}
+
+                <g transform="rotate(20)">
+                    ${petalRing(6, 15, 22, 25,
+                        "#f3aac5", "#c86c93")}
+                </g>
+
+                <path d="M-35 -13
+                         Q-10 -40 20 -18
+                         Q42 6 7 24
+                         Q-21 36 -30 9
+                         Q-37 -8 -9 -16
+                         Q17 -25 21 -3
+                         Q20 12 2 15"
+                      fill="#ffcbda"
+                      stroke="#cc759b"
+                      stroke-width="2.2"/>
+
+                <circle r="19" fill="#ffd4df"/>
+            </g>
+
+            ${flowerFace(150,85,.92,emotion)}
+        `;
+    }
+
+    else if (emotion === "Excited") {
+        s += `
+            <g transform="translate(150 83)">
+                ${petalRing(5, 26, 33, 39,
+                    "#f68c97", "#cc5b76")}
+
+                ${petalRing(5, 17, 14, 29,
+                    "#ffb0aa", "#e27f8b")}
+
+                <circle r="25" fill="#ffd1a3"/>
+
+                <path d="M17 -12 Q43 -33 54 -48"
+                      fill="none" stroke="#d99239"
+                      stroke-width="5" stroke-linecap="round"/>
+
+                <g fill="#ffdf77" stroke="#d29239">
+                    <circle cx="54" cy="-48" r="5"/>
+                    <circle cx="46" cy="-46" r="4"/>
+                    <circle cx="55" cy="-40" r="4"/>
+                </g>
+            </g>
+
+            ${flowerFace(150,83,1.1,emotion)}
+        `;
+    }
+
+    else if (emotion === "Peaceful") {
+        for (let angle of [-65,-42,-22,0,22,42,65]) {
+            s += `
+                <path d="M150 119
+                         Q107 78 150 22
+                         Q193 78 150 119"
+                      fill="${angle === 0
+                          ? "#f9bfdc"
+                          : "#eed0f1"}"
+                      stroke="#c98bb6"
+                      stroke-width="1.5"
+                      transform="rotate(${angle} 150 119)"/>
+            `;
+        }
+
+        s += `
+            <path d="M79 100
+                     Q124 73 150 119
+                     Q111 139 79 100"
+                  fill="#e995c4" stroke="#bc719e"/>
+
+            <path d="M221 100
+                     Q176 73 150 119
+                     Q189 139 221 100"
+                  fill="#e995c4" stroke="#bc719e"/>
+
+            <ellipse cx="150" cy="97" rx="26" ry="21"
+                     fill="#ffe2c0"/>
+
+            ${flowerFace(150,97,1,emotion)}
+        `;
+    }
+
+    else if (emotion === "Tired") {
+        for (let i = -2; i <= 2; i++) {
+            const x = 150 + i * 23;
+            const y = 29 + Math.abs(i) * 14;
+
+            s += `
+                <path d="M150 151 Q${x} 111 ${x} ${y}"
+                      fill="none" stroke="#69996c"
+                      stroke-width="4" stroke-linecap="round"/>
+            `;
+
+            for (let j = 0; j < 7; j++) {
+                const side = j % 2 === 0 ? -1 : 1;
+
+                s += `
+                    <ellipse
+                        cx="${x + side * 5}"
+                        cy="${y + j * 8}"
+                        rx="8"
+                        ry="11"
+                        fill="${j % 2 === 0
+                            ? "#aa88da"
+                            : "#c3a5ee"}"
+                        stroke="#8f6abc"
+                        stroke-width="1"
+                        transform="rotate(
+                            ${side * 28}
+                            ${x + side * 5}
+                            ${y + j * 8}
+                        )"/>
+                `;
+            }
+        }
+
+        s += `
+            <ellipse cx="150" cy="99" rx="23" ry="19"
+                     fill="#dfcafa" stroke="#ac8ed5"/>
+
+            ${flowerFace(150,99,1,emotion)}
+        `;
+    }
+
+    else if (emotion === "Okay") {
+        s += `
+            <g transform="translate(150 82)">
+                ${petalRing(13, 36, 11, 29,
+                    "#fffef8", "#d8c7b4")}
+                <circle r="28" fill="#ffdf81"
+                        stroke="#deb14e" stroke-width="1.5"/>
+            </g>
+
+            ${flowerFace(150,82,1.15,emotion)}
+        `;
+    }
+
+    else if (emotion === "Sad") {
+        s += `
+            <path d="M150 138
+                     Q124 88 102 70
+                     M150 130 Q180 86 196 64"
+                  stroke="#7da47e" stroke-width="4"
+                  fill="none"/>
+
+            ${smallBloom(104,85,"#9acbf2","#ffe18e",1.25)}
+            ${smallBloom(129,48,"#aacfff","#ffdd79",1.2)}
+            ${smallBloom(176,47,"#8fb7eb","#ffdf8b",1.1)}
+            ${smallBloom(196,86,"#91c3ef","#ffe29e",1.2)}
+            ${smallBloom(150,86,"#87bdec","#ffe09a",1.9)}
+
+            <circle cx="150" cy="86" r="19" fill="#ffe2aa"/>
+
+            ${flowerFace(150,86,.88,emotion)}
+        `;
+    }
+
+    else if (emotion === "Lonely") {
+        s += `
+            <path d="M150 123
+                     Q94 122 99 51
+                     L132 66
+                     L150 30
+                     L168 66
+                     L201 51
+                     Q206 122 150 123"
+                  fill="#ef98c5"
+                  stroke="#c66d99"
+                  stroke-width="2"/>
+
+            <path d="M105 58
+                     Q165 66 158 119
+                     Q110 113 105 58"
+                  fill="#f6b0d1"/>
+
+            <path d="M195 58
+                     Q135 66 142 119
+                     Q190 113 195 58"
+                  fill="#ffcee2"/>
+
+            <ellipse cx="150" cy="90" rx="24" ry="19"
+                     fill="#ffdbe8"/>
+
+            ${flowerFace(150,90,1.07,emotion)}
+        `;
+    }
+
+    else if (emotion === "Anxious") {
+        const branches = [
+            [91,71],[109,43],[132,34],[165,31],
+            [188,49],[210,67],[199,103],[114,102],
+            [144,65],[169,77]
+        ];
+
+        for (let [x,y] of branches) {
+            s += `
+                <path d="M150 143 Q${x} 97 ${x} ${y}"
+                      fill="none" stroke="#82a27b"
+                      stroke-width="2.6"/>
+            `;
+        }
+
+        for (let [x,y] of branches) {
+            s += smallBloom(
+                x,y,"#fffdf8","#f1d9a1",.61
+            );
+
+            s += smallBloom(
+                x+8,y-9,"#f9f0ff","#eed9a8",.39
+            );
+        }
+
+        s += `
+            <ellipse cx="150" cy="101" rx="24" ry="21"
+                     fill="#fffaf1"
+                     stroke="#cfbfd8"/>
+
+            ${flowerFace(150,101,1,emotion)}
+        `;
+    }
+
+    else if (emotion === "Angry") {
+        s += `
+            <g transform="translate(150 85)">
+                ${petalRing(4, 24, 39, 38,
+                    "#e87371", "#bd535d")}
+
+                <g transform="rotate(45)">
+                    ${petalRing(4, 19, 30, 30,
+                        "#f99489", "#d87575")}
+                </g>
+
+                <circle r="29" fill="#6c4552"/>
+                <circle r="22" fill="#ffbcaa"/>
+            </g>
+
+            ${flowerFace(150,85,1,emotion)}
+        `;
+    }
+
+    else if (emotion === "Stressed") {
+        const blooms = [
+            [105,78,.8],
+            [185,63,.9],
+            [145,42,.75],
+            [151,104,1.16]
+        ];
+
+        for (let [x,y,size] of blooms) {
+            s += `
+                <path d="M150 145 Q${x} 112 ${x} ${y}"
+                      fill="none" stroke="#79a46e"
+                      stroke-width="3"/>
+            `;
+        }
+
+        for (let [x,y,size] of blooms) {
+            s += `
+                <g transform="translate(${x} ${y})
+                              scale(${size})">
+
+                    ${petalRing(11, 17, 6, 13,
+                        "#fffef8", "#ddcdb8")}
+
+                    <circle r="14" fill="#f5cf67"/>
+                </g>
+            `;
+        }
+
+        s += flowerFace(151,104,.73,emotion);
+    }
+
+    else if (emotion === "Overwhelmed") {
+        s += `
+            <path d="M150 153 Q179 14 127 34
+                     M150 127 Q94 37 92 69
+                     M151 118 Q217 28 211 66"
+                  stroke="#689778"
+                  stroke-width="4" fill="none"/>
+        `;
+
+        for (let [x,y,size] of [
+            [124,35,.83],
+            [91,66,.75],
+            [210,62,.8],
+            [153,78,1.1]
+        ]) {
+            s += `
+                <g transform="translate(${x} ${y})
+                              scale(${size})">
+                    <path d="M0 0
+                             Q-22 1 -20 23
+                             L-29 35
+                             Q-18 44 -10 35
+                             Q0 47 10 35
+                             Q18 44 29 35
+                             L20 23
+                             Q22 1 0 0"
+                          fill="#a999e2"
+                          stroke="#7b70ba"
+                          stroke-width="1.7"/>
+
+                    <path d="M-4 6 Q-17 16 -13 25"
+                          fill="none" stroke="#e7defb"
+                          stroke-width="4"
+                          stroke-linecap="round"/>
+                </g>
+            `;
+        }
+
+        s += flowerFace(153,100,.86,emotion);
+    }
+
+    return s;
+}
+
+
+// Build the sticker picker.
+for (const [emotion, item] of Object.entries(gardenFlowers)) {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "mood";
+    button.dataset.emotion = emotion;
+
+    button.style.background =
+        `radial-gradient(circle at 30% 22%,
+         white, ${item.color} 60%)`;
+
+    button.setAttribute("aria-label", emotion);
+    button.setAttribute("aria-pressed", "false");
+
+    button.title = emotion;
+
+    const icon = document.createElement("span");
+    icon.textContent = item.icon;
+
+    button.appendChild(icon);
+
+    button.onclick = () => {
+        chooseEmotion(emotion);
+
+        renderPet(
+            item.score,
+            data.growth ?? 65,
+            data.condition || "healthy"
+        );
+
+        bounce();
+        melody("click");
+    };
+
+    $("moodPicker").appendChild(button);
+}
+
+function chooseEmotion(emotion) {
+    if (!gardenFlowers[emotion]) emotion = "Okay";
+
+    selectedEmotion = emotion;
+    selectedMood = gardenFlowers[emotion].score;
+
+    document.querySelectorAll(".mood").forEach(button => {
+        const selected = button.dataset.emotion === emotion;
+
+        button.classList.toggle("selected", selected);
+
+        button.setAttribute(
+            "aria-pressed",
+            String(selected)
+        );
+    });
+
+    $("moodText").textContent =
+        gardenFlowers[emotion].icon + "  " + emotion;
+}
+
+
+["energy", "stress", "sleep", "social", "free_time"].forEach(id => {
+    const update = () => {
+        let suffix = "/10";
+
+        if (id === "sleep") suffix = " h";
+        if (id === "free_time") suffix = " min";
+
+        $(id + "Value").textContent = $(id).value + suffix;
+    };
+
+    $(id).oninput = update;
+    update();
+});
+
+function showActivity(name) {
+    if (!activities[name]) name = "Relax";
+
+    currentActivity = name;
+
+    $("activityName").textContent = name;
+    $("activityText").textContent = activities[name][1];
+    $("activityIcon").textContent = activities[name][0];
+}
+
+$("surprise").onclick = () => {
+    const choices = Object.keys(activities)
+        .filter(name => name !== currentActivity);
+
+    const chosen = choices[
+        Math.floor(Math.random() * choices.length)
+    ];
+
+    showActivity(chosen);
+
+    if (!reducedMotion() && $("activityIcon").animate) {
+        $("activityIcon").animate([
+            {transform: "scale(.6) rotate(-15deg)"},
+            {transform: "scale(1.2) rotate(12deg)"},
+            {transform: "scale(1) rotate(0deg)"}
+        ], {duration: 500});
+    }
+
+    melody("surprise");
+    notify("A little surprise just for you!");
+};
+
+$("openActivity").onclick = () => {
+    send("explore", {activity: currentActivity});
+};
+
+$("sound").onclick = () => {
+    soundEnabled = !soundEnabled;
+
+    $("sound").textContent = soundEnabled
+        ? "🔊 Sound on"
+        : "🔇 Sound off";
+
+    $("sound").setAttribute(
+        "aria-pressed",
+        String(soundEnabled)
+    );
+
+    if (soundEnabled) {
+        enableAudio();
+        melody("click");
+    }
+
+    try {
+        localStorage.setItem(
+            "moodbloom_home_sound",
+            String(soundEnabled)
+        );
+    } catch (_) {}
+};
+
+try {
+    soundEnabled =
+        localStorage.getItem("moodbloom_home_sound") === "true";
+
+    $("sound").textContent = soundEnabled
+        ? "🔊 Sound on"
+        : "🔇 Sound off";
+
+    $("sound").setAttribute(
+        "aria-pressed", String(soundEnabled)
+    );
+} catch (_) {}
+
+function bounce() {
+    $("pet").classList.remove("bounce");
+    void $("pet").offsetWidth;
+    $("pet").classList.add("bounce");
+
+    setTimeout(() => {
+        $("pet").classList.remove("bounce");
+    }, 650);
+}
+
+function particles(action) {
+    if (reducedMotion()) return;
+
+    const symbols = {
+        water: "💧",
+        sunlight: "✨",
+        food: "🌱",
+        love: "💗"
+    };
+
+    for (let i = 0; i < 9; i++) {
+        const item = document.createElement("span");
+
+        item.className = "floating-item";
+        item.setAttribute("aria-hidden", "true");
+        item.textContent = symbols[action] || "✨";
+
+        item.style.left = (14 + Math.random() * 70) + "%";
+
+        $("petWrap").appendChild(item);
+
+        if (item.animate) {
+            const water = action === "water";
+
+            item.animate([
+                {
+                    transform: water
+                        ? "translateY(-15px)"
+                        : "translateY(120px) scale(.5)",
+                    opacity: 0
+                },
+                {
+                    opacity: 1,
+                    offset: .35
+                },
+                {
+                    transform: water
+                        ? "translateY(150px)"
+                        : "translateY(-5px) scale(1.15)",
+                    opacity: 0
+                }
+            ], {
+                duration: 1100,
+                delay: i * 65
+            });
+        }
+
+        setTimeout(() => item.remove(), 1900);
+    }
+}
+
+
+
+function renderPet(mood, growth, condition) {
+    const info = gardenFlowers[selectedEmotion]
+        || gardenFlowers.Okay;
+
+    const dormant = condition === "dormant";
+    const wilted = condition === "wilted";
+
+    let stage = "Flower bud";
+
+    if (dormant) stage = "Dormant";
+    else if (wilted) stage = "Wilted";
+    else if (growth < 20) stage = "Seed";
+    else if (growth < 40) stage = "Sprout";
+    else if (growth < 60) stage = "Young plant";
+    else if (growth < 80) stage = "Flower bud";
+    else if (growth < 100) stage = "Blooming";
+    else stage = "Full bloom";
+
+    $("stage").textContent = stage;
+
+    $("flowerType").textContent = info.name;
+    $("meaning").textContent = "✧ " + info.meaning + " ✧";
+
+    $("growthText").textContent = growth + "%";
+    $("growth").style.width = growth + "%";
+
+    $("growthTrack").setAttribute(
+        "aria-valuenow",
+        String(growth)
+    );
+
+    if (dormant) {
+        $("petMessage").textContent =
+            "I'm resting. A little care will help me grow again.";
+
+    } else if (wilted) {
+        $("petMessage").textContent =
+            "A little water or sunshine would feel lovely.";
+
+    } else if (growth < 40) {
+        $("petMessage").textContent =
+            "I'm growing into a beautiful " +
+            info.name.toLowerCase() + ".";
+
+    } else {
+        $("petMessage").textContent = info.message;
+    }
+
+    let plant = "";
+
+    if (dormant) {
+        plant = `
+            <path d="M150 215 Q136 143 182 147"
+                  stroke="#9a856e" stroke-width="7"
+                  stroke-linecap="round" fill="none"/>
+
+            <path d="M181 146 Q207 152 195 182
+                     Q174 177 181 146"
+                  fill="#b69d78"/>
+
+            <path d="M145 180 Q106 148 102 181
+                     Q120 198 145 180"
+                  fill="#b2a57a"/>
+
+            <text x="177" y="111" font-size="20"
+                  fill="#826c83">z Z</text>
+        `;
+
+    } else if (growth < 20) {
+        plant = `
+            <ellipse cx="150" cy="181"
+                     rx="27" ry="23"
+                     fill="#be9276"/>
+
+            <path d="M150 161 Q125 124 115 151
+                     Q127 169 150 161"
+                  fill="#80b78c"/>
+
+            ${flowerFace(150,181,.79,"Peaceful")}
+        `;
+
+    } else {
+        const scale = .64 + growth / 280;
+
+        const flowerScale =
+            growth < 40 ? .20 :
+            growth < 60 ? .48 :
+            growth < 80 ? .78 : 1;
+
+        const species = growth < 40
+            ? `<path d="M149 115
+                        Q102 71 128 47
+                        Q157 68 149 115"
+                     fill="#97c985"/>
+
+               <path d="M151 115
+                        Q207 63 177 44
+                        Q146 74 151 115"
+                     fill="#73b178"/>`
+            : drawSpecies(selectedEmotion);
+
+        plant = `
+            <g transform="
+               translate(150 210)
+               rotate(${wilted ? 18 : 0})
+               scale(${scale})
+               translate(-150 -210)">
+
+                <g id="plant">
+
+                    <path d="M150 224
+                             Q135 153 150 91"
+                          stroke="${wilted
+                            ? '#9ca574'
+                            : '#60986c'}"
+                          stroke-width="9"
+                          stroke-linecap="round"
+                          fill="none"/>
+
+                    <path d="M146 177
+                             Q84 186 76 139
+                             Q129 129 146 177"
+                          fill="#88bf86"/>
+
+                    <path d="M150 159
+                             Q206 176 223 126
+                             Q174 117 150 159"
+                          fill="#9fce97"/>
+
+                    <path d="M87 147 L141 174
+                             M211 135 L154 156"
+                          stroke="#5d9165"
+                          stroke-width="2.7"
+                          stroke-linecap="round"/>
+
+                    <g transform="
+                        translate(150 91)
+                        scale(${growth < 40 ? 1 : flowerScale})
+                        translate(-150 -91)">
+
+                        <g id="flowerFace">
+                            ${species}
+                        </g>
+                    </g>
+                </g>
+            </g>
+        `;
+    }
+
+    $("pet").setAttribute(
+        "aria-label",
+        `${info.name}, ${stage}. ${info.meaning}. Play with your flower.`
+    );
+
+    $("pet").innerHTML = `
+        <svg viewBox="0 0 300 275"
+             role="img"
+             aria-label="${info.name}, ${stage}">
+
+            <defs>
+                <linearGradient id="potGradient"
+                    x1="0" y1="0" x2="1" y2="1">
+
+                    <stop offset="0%" stop-color="#f4bcba"/>
+                    <stop offset="100%" stop-color="#d88798"/>
+
+                </linearGradient>
+            </defs>
+
+            <ellipse cx="150" cy="260"
+                     rx="78" ry="9"
+                     fill="#926b9b"
+                     opacity=".15"/>
+
+            ${plant}
+
+            <path d="M99 203 L111 249
+                     Q150 264 189 249
+                     L201 203 Z"
+                  fill="url(#potGradient)"
+                  stroke="#bc7582"
+                  stroke-width="1.8"/>
+
+            <rect x="90" y="193"
+                  width="120" height="23"
+                  rx="10"
+                  fill="#f6c2bf"
+                  stroke="#c48290"
+                  stroke-width="1.7"/>
+
+            <ellipse cx="150" cy="195"
+                     rx="49" ry="5"
+                     fill="#aa7766"/>
+
+            <path d="M150 230
+                     C133 215 130 239 150 247
+                     C170 239 167 215 150 230"
+                  fill="#fff3ef"/>
+
+            <path d="M120 224 L123 242"
+                  stroke="#ffd7d5"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  opacity=".8"/>
+
+        </svg>`;
+}
+
+
+$("pet").onclick = () => {
+    bounce();
+    particles("love");
+    melody("click");
+
+    const messages = [
+        "I'm happy you're here!",
+        "Let's grow together.",
+        "A little sunshine for you!",
+        "You're doing wonderfully.",
+        "Thank you for visiting me!"
+    ];
+
+    $("petMessage").textContent =
+        messages[Math.floor(Math.random() * messages.length)];
+};
+
+document.querySelectorAll("[data-care]").forEach(button => {
+    button.onclick = () => {
+        if (soundEnabled) enableAudio();
+
+        send("care", {
+            care: button.dataset.care
+        });
+    };
+});
+
+$("save").onclick = () => {
+    if (!$("day").value || !$("day").checkValidity()) {
+        notify("Please choose a valid date.");
+        return;
+    }
+
+    if (soundEnabled) enableAudio();
+
+    send("checkin", {
+        mood: selectedMood,
+        emotion: selectedEmotion,
+        energy: Number($("energy").value),
+        stress: Number($("stress").value),
+        sleep: Number($("sleep").value),
+        social: Number($("social").value),
+        free_time: Number($("free_time").value),
+        preference: $("preference").value,
+        day: $("day").value
+    });
+};
+
+function drawHistory(history) {
+    $("history").replaceChildren();
+
+    for (const item of history) {
+        const day = document.createElement("div");
+        day.className = "history-day";
+
+        const face = document.createElement("div");
+        face.className = "history-face";
+
+        face.style.background = moodColors[item.mood || 0];
+        const saved = gardenFlowers[item.emotion];
+
+        face.textContent = saved
+            ? saved.icon
+            : item.mood
+            ? faces[item.mood]
+            : "·";
+
+        if (saved) {
+            face.style.background = saved.color;
+        }
+
+        face.title = item.emotion || (
+            item.mood ? labels[item.mood] : "No check-in"
+        );
+
+        face.setAttribute(
+            "aria-label",
+            item.day + ": " + face.title
+        );
+
+        const label = document.createElement("span");
+        label.textContent = item.day;
+
+        day.append(face, label);
+        $("history").appendChild(day);
+    }
+}
+
+function render(args) {
+    data = args;
+
+    if (args.profileOnly) {
+        document.querySelector(".top").style.display = "none";
+
+        document.querySelector(
+            ".layout > section:first-child"
+        ).style.display = "none";
+
+        document.querySelector(".stack").style.display = "none";
+        document.querySelector(".stats").style.display = "none";
+        document.querySelector(".care-buttons").style.display = "none";
+
+        document.querySelector(".layout").style.display = "block";
+
+        chooseEmotion(args.emotion || "Okay");
+    }
+
+    const hour = new Date().getHours();
+
+    const greeting = hour < 12
+        ? "Good morning"
+        : hour < 18
+        ? "Good afternoon"
+        : "Good evening";
+
+    $("greeting").textContent =
+        `${greeting}, ${args.name} ${hour < 18 ? "☀️" : "🌙"}`;
+
+    $("petName").textContent = args.flowerName + "'s garden";
+
+    const badge = document.createElement("span");
+
+    badge.className = "number-badge";
+    badge.textContent = "02";
+
+    $("petName").prepend(badge);
+
+    $("day").max = args.today;
+
+    if (!initialized) {
+        $("day").value = args.today;
+
+        chooseEmotion(args.emotion || "Okay");
+
+        showActivity(args.activity || "Relax");
+
+        initialized = true;
+    }
+
+    $("sleepStat").textContent =
+        args.sleep === null ? "—" : args.sleep + " h";
+
+    $("energyStat").textContent =
+        args.energy === null ? "—" : args.energy + "/10";
+
+    $("dayStat").textContent = String(args.days);
+
+    $("quote").textContent = args.quote;
+
+    drawHistory(args.history || []);
+
+    renderPet(
+        args.mood || 3,
+        args.growth,
+        args.condition
+    );
+
+    const ack = args.ack;
+
+    if (ack && ack.token !== lastAcknowledgement) {
+        lastAcknowledgement = ack.token;
+
+        if (pendingEvent && pendingEvent.token === ack.token) {
+            pendingEvent = null;
+            setBusy(false);
+
+            if (ack.error) {
+                notify(ack.error);
+            } else if (ack.action === "checkin") {
+                showActivity(ack.activity);
+
+                chooseEmotion(args.emotion || "Okay");
+
+                renderPet(
+                    args.mood || 3,
+                    args.growth,
+                    args.condition
+                );
+
+                confetti(68);
+                melody("success");
+                particles("love");
+                bounce();
+
+                notify("Check-in saved! A small moment for you. ♡");
+
+            } else if (ack.action === "care") {
+                particles(ack.care);
+                bounce();
+
+                if (ack.fullBloom) {
+                    confetti(85);
+                    melody("victory");
+                    notify("Full bloom! Look how much we've grown!");
+                } else if (ack.revived) {
+                    confetti(40);
+                    melody("success");
+                    notify("Your flower is growing again!");
+                } else {
+                    melody(ack.care);
+                    notify("Your flower loved that!");
+                }
+            }
+        }
+    }
+
+    resize();
+}
+
+window.addEventListener("message", event => {
+    if (event.source !== window.parent) return;
+
+    if (event.data.type !== "streamlit:render") return;
+
+    render(event.data.args);
+});
+
+if ("ResizeObserver" in window) {
+    new ResizeObserver(resize).observe($("dashboard"));
+}
+
+window.addEventListener("resize", resize);
+
+document.querySelectorAll("details").forEach(element => {
+    element.addEventListener("toggle", resize);
+});
+
+post("streamlit:componentReady", {apiVersion: 1});
+resize();
+
+</script>
+</body>
+</html>
