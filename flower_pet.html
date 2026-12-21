@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Trebuchet MS", sans-serif;
+    color: #294538;
+}
+
+.garden {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    background: linear-gradient(160deg, #f9f0f6, #e4f4e7);
+    border: 1px solid #d8e8da;
+    text-align: center;
+    padding: 10px;
+    min-height: 315px;
+}
+
+svg {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: 265px;
+    margin: auto;
+}
+
+#plant {
+    transform-origin: 180px 245px;
+    animation: sway 5s ease-in-out infinite;
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50% { transform: rotate(1.5deg); }
+}
+
+#eyes {
+    transform-origin: 180px 112px;
+    animation: blink 6s infinite;
+}
+
+@keyframes blink {
+    0%, 93%, 97%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(.1); }
+}
+
+.sparkle {
+    animation: shine 3s ease-in-out infinite;
+}
+
+@keyframes shine {
+    0%, 100% { opacity: .4; }
+    50% { opacity: 1; }
+}
+
+#effect {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 30px;
+    opacity: 0;
+}
+
+#effect.active {
+    animation: care 2.2s ease-out;
+}
+
+@keyframes care {
+    0% { opacity: 0; top: 0; }
+    35% { opacity: 1; }
+    100% { opacity: 0; top: 95px; }
+}
+
+#message {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+}
+
+#type {
+    font-size: 13px;
+    color: #486453;
+    margin: 5px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    #effect.active {
+        opacity: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="garden">
+    <div id="effect" aria-hidden="true"></div>
+
+    <svg viewBox="0 0 360 320"
+         role="img"
+         aria-labelledby="flowerTitle">
+        <title id="flowerTitle">MoodBloom flower companion</title>
+
+        <ellipse cx="180" cy="300" rx="92" ry="11"
+                 fill="#b7d4c1" opacity=".6"/>
+
+        <g fill="#b38649" class="sparkle">
+            <path d="M54 64 L58 76 L70 80 L58 84 L54 96
+                     L50 84 L38 80 L50 76 Z"/>
+            <path d="M300 115 L303 124 L312 127 L303 130
+                     L300 139 L297 130 L288 127 L297 124 Z"/>
+        </g>
+
+        <g id="plant">
+            <path d="M180 250 Q166 190 180 120"
+                  stroke="#48885d"
+                  stroke-width="11"
+                  fill="none"
+                  stroke-linecap="round"/>
+
+            <path d="M176 211 Q107 214 105 165
+                     Q164 155 176 211"
+                  fill="#70ae7c"/>
+
+            <path d="M182 188 Q238 195 257 145
+                     Q196 139 182 188"
+                  fill="#8bc896"/>
+
+            <path d="M115 174 L172 207 M246 154 L186 184"
+                  stroke="#397c50" stroke-width="3"
+                  stroke-linecap="round"/>
+
+            <g id="petals"></g>
+
+            <circle cx="180" cy="110" r="47"
+                    fill="#ffdf94"
+                    stroke="#d9a75c" stroke-width="2"/>
+
+            <g id="eyes" fill="#43382f">
+                <ellipse cx="163" cy="104" rx="5" ry="7"/>
+                <ellipse cx="197" cy="104" rx="5" ry="7"/>
+            </g>
+
+            <ellipse cx="148" cy="119" rx="9" ry="5"
+                     fill="#ee9f97"/>
+            <ellipse cx="212" cy="119" rx="9" ry="5"
+                     fill="#ee9f97"/>
+
+            <path id="mouth"
+                  d="M166 123 Q180 138 194 123"
+                  stroke="#53382c" stroke-width="4"
+                  fill="none" stroke-linecap="round"/>
+        </g>
+
+        <path d="M117 235 L132 289 Q180 303 228 289
+                 L243 235 Z"
+              fill="#d99482"
+              stroke="#ad655e"
+              stroke-width="2"/>
+
+        <rect x="107" y="224" width="146" height="26"
+              rx="9" fill="#efb7a3"
+              stroke="#ad655e" stroke-width="2"/>
+
+        <path d="M180 274 C157 254 158 287 180 291
+                 C202 287 203 254 180 274"
+              fill="#fff3ed"/>
+    </svg>
+
+    <p id="message"></p>
+    <p id="type"></p>
+</div>
+
+<script>
+const mood = Number("__MOOD__");
+const action = "__ACTION__";
+
+const flowers = {
+    1: {
+        name: "Lavender bell",
+        color: "#b8a2d8",
+        edge: "#926bb9",
+        count: 5,
+        radius: 31,
+        mouth: "M166 132 Q180 120 194 132",
+        message: "We can take today slowly."
+    },
+    2: {
+        name: "Blue forget-me-not",
+        color: "#9ec9ec",
+        edge: "#6d9bc6",
+        count: 6,
+        radius: 29,
+        mouth: "M167 129 Q180 123 193 129",
+        message: "A little kindness is enough."
+    },
+    3: {
+        name: "White daisy",
+        color: "#fffdf2",
+        edge: "#ddcda6",
+        count: 10,
+        radius: 21,
+        mouth: "M167 125 Q180 129 193 125",
+        message: "One small moment at a time."
+    },
+    4: {
+        name: "Pink cosmos",
+        color: "#f2a7c5",
+        edge: "#d87da4",
+        count: 8,
+        radius: 25,
+        mouth: "M166 123 Q180 138 194 123",
+        message: "Look at us growing together!"
+    },
+    5: {
+        name: "Golden sunflower",
+        color: "#f8ca55",
+        edge: "#d99e28",
+        count: 14,
+        radius: 16,
+        mouth: "M162 121 Q180 145 198 121",
+        message: "A little sunshine goes a long way!"
+    }
+};
+
+const flower = flowers[mood] || flowers[3];
+const ns = "http://www.w3.org/2000/svg";
+const petals = document.getElementById("petals");
+
+for (let i = 0; i < flower.count; i++) {
+    const petal = document.createElementNS(ns, "ellipse");
+
+    petal.setAttribute("cx", 180);
+    petal.setAttribute("cy", 53);
+    petal.setAttribute("rx", flower.radius);
+    petal.setAttribute("ry", mood === 5 ? 37 : 31);
+
+    petal.setAttribute(
+        "transform",
+        `rotate(${i * 360 / flower.count} 180 110)`
+    );
+
+    petal.setAttribute("fill", flower.color);
+    petal.setAttribute("stroke", flower.edge);
+    petal.setAttribute("stroke-width", 1.7);
+
+    petals.appendChild(petal);
+}
+
+document.getElementById("mouth").setAttribute("d", flower.mouth);
+document.getElementById("message").textContent = flower.message;
+document.getElementById("type").textContent = flower.name;
+document.getElementById("flowerTitle").textContent =
+    flower.name + ". " + flower.message;
+
+const effects = {
+    water: "💧 💧 💧",
+    sunlight: "☀️",
+    food: "🌱 ✨ 🌱"
+};
+
+if (effects[action]) {
+    const effect = document.getElementById("effect");
+    effect.textContent = effects[action];
+    effect.classList.add("active");
+}
+</script>
+</body>
+</html>

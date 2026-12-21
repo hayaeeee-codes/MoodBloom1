@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+.venv312/
+venv/
+env/
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Editors
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Backup files
+app_backup_*.py
+*_backup_*.py
+*_backup*/
+Pastel_backup_*/
+MoodBloom_backup*/
+*.bak
+
+# Upgrade and repair scripts
+pastel_upgrade.py
+upgrade_bloom.py
+repair_app.py
+
+# Logs
+*.log

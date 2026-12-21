@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Trebuchet MS", sans-serif;
+    color: #233d32;
+}
+
+.arcade {
+    background: #fff;
+    border: 1px solid #d7e5d8;
+    border-radius: 22px;
+    padding: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+h2 {
+    margin: 0 0 12px;
+    color: #3e654a;
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+select, button, input {
+    font: inherit;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-radius: 13px;
+    border: 1px solid #8baa95;
+    color: #243f32;
+    background: #edf6ee;
+    min-height: 44px;
+    max-width: 100%;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e1d5f1;
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 3px solid #754d91;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: .75;
+}
+
+select {
+    flex: 1;
+    min-width: 170px;
+    background: white;
+}
+
+#play {
+    background: #f4f8f2;
+    border-radius: 19px;
+    padding: 20px 10px;
+    margin-top: 16px;
+    min-height: 330px;
+    text-align: center;
+}
+
+#instructions {
+    color: #425e4b;
+    line-height: 1.5;
+    margin: 16px 0 0;
+}
+
+#status {
+    font-weight: bold;
+    font-size: 17px;
+    text-align: center;
+    color: #62417b;
+    padding: 16px 0 0;
+    min-height: 45px;
+}
+
+.grid {
+    display: grid;
+    gap: 8px;
+    width: min(100%, 350px);
+    margin: 12px auto;
+}
+
+.grid button {
+    padding: 5px;
+    min-width: 0;
+    font-size: 25px;
+    aspect-ratio: 1;
+}
+
+.big {
+    font-size: clamp(28px, 6vw, 44px);
+    font-weight: bold;
+    margin: 30px 0;
+}
+
+.primary {
+    background: #755387;
+    color: white;
+    border-color: #755387;
+}
+
+.primary:hover {
+    background: #5d3d70;
+}
+
+.tile-on {
+    background: #ffe18f;
+}
+
+.tile-off {
+    background: #b7d4c1;
+}
+
+.flash {
+    outline: 5px solid #704e85;
+    filter: brightness(1.25);
+}
+
+small {
+    color: #486453;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="arcade">
+    <h2>Garden Arcade</h2>
+
+    <div class="row">
+        <select id="choice" aria-label="Choose a game"></select>
+        <button class="primary" id="restart">Restart</button>
+    </div>
+
+    <p id="instructions"></p>
+
+    <div id="play"></div>
+
+    <div id="status" role="status" aria-live="polite"></div>
+
+    <p>
+        <small>
+            Play at your own pace. Restart whenever you like.
+            Game progress lasts until this page is refreshed.
+        </small>
+    </p>
+</div>
+
+<script>
+const play = document.getElementById("play");
+const statusBox = document.getElementById("status");
+const description = document.getElementById("instructions");
+const choice = document.getElementById("choice");
+
+let timers = [];
+
+function later(fn, delay) {
+    const id = setTimeout(fn, delay);
+    timers.push(id);
+    return id;
+}
+
+function clearTimers() {
+    timers.forEach(id => clearTimeout(id));
+    timers = [];
+}
+
+function say(message) {
+    statusBox.textContent = message;
+}
+
+function random(max) {
+    return Math.floor(Math.random() * max);
+}
+
+function shuffle(array) {
+    const a = [...array];
+
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = random(i + 1);
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+
+    return a;
+}
+
+function element(tag, text = "", parent = play) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    parent.appendChild(node);
+    return node;
+}
+
+function button(text, fn, parent = play) {
+    const node = element("button", text, parent);
+    node.type = "button";
+    node.onclick = fn;
+    return node;
+}
+
+function grid(columns) {
+    const node = element("div");
+    node.className = "grid";
+    node.style.gridTemplateColumns = `repeat(${columns}, 1fr)`;
+    return node;
+}
+
+function row() {
+    const node = element("div");
+    node.className = "row";
+    return node;
+}
+
+function big(text) {
+    const node = element("div", text);
+    node.className = "big";
+    return node;
+}
+
+function inputGame(label, type, callback) {
+    const form = element("form");
+    form.className = "row";
+
+    const input = element("input", "", form);
+    input.type = type;
+    input.placeholder = label;
+    input.setAttribute("aria-label", label);
+    input.required = true;
+
+    const submit = element("button", "Check", form);
+    submit.type = "submit";
+
+    form.onsubmit = event => {
+        event.preventDefault();
+        callback(input.value, input);
+    };
+
+    return input;
+}
+
+// 1. Memory Garden
+function memory() {
+    const icons = shuffle([
+        "🌷","🌷","🌻","🌻","🍓","🍓","🍀","🍀",
+        "🌼","🌼","🦋","🦋","🍎","🍎","🌙","🌙"
+    ]);
+
+    const board = grid(4);
+    let open = [];
+    let matched = 0;
+    let locked = false;
+    let moves = 0;
+
+    icons.forEach((icon, i) => {
+        const tile = button("?", () => {
+            if (locked || tile.disabled || open.includes(tile)) return;
+
+            tile.textContent = icon;
+            tile.setAttribute("aria-label", icon);
+            open.push(tile);
+
+            if (open.length !== 2) return;
+
+            moves++;
+            locked = true;
+
+            if (open[0].textContent === open[1].textContent) {
+                open.forEach(node => node.disabled = true);
+                matched += 2;
+                open = [];
+                locked = false;
+
+                say(matched === 16
+                    ? `All pairs found in ${moves} moves!`
+                    : `${matched / 2} pairs found.`);
+            } else {
+                later(() => {
+                    open.forEach(node => {
+                        node.textContent = "?";
+                        node.setAttribute("aria-label", "Hidden card");
+                    });
+
+                    open = [];
+                    locked = false;
+                }, 800);
+            }
+        }, board);
+
+        tile.setAttribute("aria-label", `Hidden card ${i + 1}`);
+    });
+}
+
+// 2. Tic-Tac-Toe
+function ticTacToe() {
+    const board = grid(3);
+    const cells = Array(9).fill("");
+    let current = "X";
+    let finished = false;
+
+    const wins = [
+        [0,1,2],[3,4,5],[6,7,8],
+        [0,3,6],[1,4,7],[2,5,8],
+        [0,4,8],[2,4,6]
+    ];
+
+    say("Player X starts.");
+
+    cells.forEach((_, i) => {
+        const tile = button("·", () => {
+            if (finished || cells[i]) return;
+
+            cells[i] = current;
+            tile.textContent = current;
+            tile.setAttribute("aria-label", current);
+
+            if (wins.some(line =>
+                line.every(index => cells[index] === current)
+            )) {
+                finished = true;
+                say(`Player ${current} wins!`);
+            } else if (cells.every(Boolean)) {
+                finished = true;
+                say("A friendly draw!");
+            } else {
+                current = current === "X" ? "O" : "X";
+                say(`Player ${current}'s turn.`);
+            }
+        }, board);
+
+        tile.setAttribute("aria-label", `Empty square ${i + 1}`);
+    });
+}
+
+// 3. Number Guess
+function guessing() {
+    const answer = random(100) + 1;
+    let attempts = 0;
+    let done = false;
+
+    big("1 – 100");
+
+    const input = inputGame("Your guess", "number", (value, field) => {
+        if (done) return;
+
+        const n = Number(value);
+
+        if (!Number.isInteger(n) || n < 1 || n > 100) {
+            say("Enter a whole number from 1 to 100.");
+            return;
+        }
+
+        attempts++;
+
+        if (n === answer) {
+            done = true;
+            say(`Correct! ${attempts} guesses.`);
+            field.disabled = true;
+        } else {
+            say(n < answer ? "Try a higher number." : "Try a lower number.");
+            field.value = "";
+        }
+    });
+
+    input.min = 1;
+    input.max = 100;
+}
+
+// 4. Rock Paper Scissors
+function rps() {
+    const items = ["Rock", "Paper", "Scissors"];
+    const result = big("Choose one");
+    const controls = row();
+
+    let user = 0;
+    let computer = 0;
+
+    items.forEach((name, i) => {
+        button(name, () => {
+            const ai = random(3);
+            result.textContent = `${name} / ${items[ai]}`;
+
+            if (i === ai) {
+                say(`Draw! You ${user} – ${computer} Garden`);
+            } else if ((i - ai + 3) % 3 === 1) {
+                user++;
+                say(`You win! You ${user} – ${computer} Garden`);
+            } else {
+                computer++;
+                say(`Garden wins. You ${user} – ${computer} Garden`);
+            }
+        }, controls);
+    });
+}
+
+// 5. Reaction Garden
+function reaction() {
+    let state = "idle";
+    let start = 0;
+
+    const target = button("Start", () => {
+        if (state === "waiting") {
+            clearTimers();
+            state = "idle";
+            target.textContent = "Try again";
+            say("A little early. Wait for BLOOM!");
+        } else if (state === "ready") {
+            const elapsed = Math.round(performance.now() - start);
+            state = "idle";
+            target.textContent = "Play again";
+            say(`Your reaction time: ${elapsed} ms.`);
+        } else {
+            state = "waiting";
+            target.textContent = "Wait…";
+            say("");
+
+            later(() => {
+                state = "ready";
+                target.textContent = "BLOOM!";
+                start = performance.now();
+            }, 1500 + random(3000));
+        }
+    });
+
+    target.style.width = "85%";
+    target.style.height = "165px";
+    target.style.fontSize = "26px";
+}
+
+// 6. Catch the Flower
+function catchFlower() {
+    const board = grid(3);
+    const tiles = [];
+    let target = 0;
+    let points = 0;
+    let active = false;
+
+    function move() {
+        target = random(9);
+
+        tiles.forEach((tile, i) => {
+            tile.textContent = i === target ? "🌸" : "·";
+            tile.setAttribute(
+                "aria-label",
+                i === target ? "Flower" : "Empty square"
+            );
+        });
+
+        if (active) later(move, 900);
+    }
+
+    for (let i = 0; i < 9; i++) {
+        tiles.push(button("·", () => {
+            if (active && i === target) {
+                points++;
+                target = -1;
+                tiles[i].textContent = "✓";
+                tiles[i].setAttribute("aria-label", "Caught");
+                say(`Flowers caught: ${points}`);
+            }
+        }, board));
+    }
+
+    const start = button("Start 20-second round", () => {
+        if (active) return;
+
+        start.disabled = true;
+        active = true;
+        move();
+
+        later(() => {
+            active = false;
+            clearTimers();
+            say(`Round complete! ${points} flowers caught.`);
+        }, 20000);
+    });
+}
+
+// 7. Word Scramble
+function scramble() {
+    const words = [
+        "garden", "flower", "sunshine", "rainbow",
+        "butterfly", "pencil", "music", "cloud",
+        "lavender", "meadow", "planet", "window"
+    ];
+
+    let answer;
+    let score = 0;
+
+    const display = big("");
+
+    function next() {
+        answer = words[random(words.length)];
+
+        let mixed;
+        do {
+            mixed = shuffle(answer.split("")).join("");
+        } while (mixed === answer);
+
+        display.textContent = mixed.toUpperCase();
+    }
+
+    next();
+
+    const field = inputGame("Unscramble the word", "text", (value, input) => {
+        if (value.trim().toLowerCase() === answer) {
+            score++;
+            say(`Correct! Score: ${score}`);
+            input.value = "";
+            next();
+        } else {
+            say("Not quite. Try another arrangement.");
+        }
+    });
+
+    button("Skip word", () => {
+        say(`The word was ${answer}.`);
+        field.value = "";
+        next();
+    });
+}
+
+// 8. Quick Maths
+function maths() {
+    const question = big("");
+    let answer;
+    let score = 0;
+
+    function next() {
+        let a = random(20) + 1;
+        let b = random(15) + 1;
+        const operation = random(3);
+
+        if (operation === 0) {
+            answer = a + b;
+            question.textContent = `${a} + ${b}`;
+        } else if (operation === 1) {
+            if (a < b) [a, b] = [b, a];
+            answer = a - b;
+            question.textContent = `${a} − ${b}`;
+        } else {
+            a = random(10) + 1;
+            b = random(10) + 1;
+            answer = a * b;
+            question.textContent = `${a} × ${b}`;
+        }
+    }
+
+    next();
+
+    inputGame("Your answer", "number", (value, input) => {
+        if (Number(value) === answer) {
+            score++;
+            say(`Correct! Score: ${score}`);
+            input.value = "";
+            next();
+        } else {
+            say("Try again. There is no hurry.");
+        }
+    });
+}
+
+// 9. Color Match
+function colorMatch() {
+    const colors = [
+        ["Red", "#ad2835"],
+        ["Blue", "#2455a2"],
+        ["Green", "#17653c"],
+        ["Purple", "#744098"]
+    ];
+
+    let answer = 0;
+    let score = 0;
+
+    const word = big("");
+    const controls = row();
+
+    function next() {
+        answer = random(colors.length);
+        word.textContent = colors[random(colors.length)][0];
+        word.style.color = colors[answer][1];
+    }
+
+    colors.forEach(([name], i) => {
+        button(name, () => {
+            if (i === answer) {
+                score++;
+                say(`Correct! Score: ${score}`);
+            } else {
+                say(`The ink was ${colors[answer][0]}.`);
+            }
+
+            next();
+        }, controls);
+    });
+
+    next();
+
+    element("p", "Choose the ink color, not the written word.");
+}
+
+// 10. Higher or Lower
+function higherLower() {
+    let number = random(100) + 1;
+    let streak = 0;
+
+    const display = big(String(number));
+    const controls = row();
+
+    ["Higher", "Lower"].forEach((name, index) => {
+        button(name, () => {
+            let next;
+
+            do {
+                next = random(100) + 1;
+            } while (next === number);
+
+            const correct = index === 0
+                ? next > number
+                : next < number;
+
+            streak = correct ? streak + 1 : 0;
+
+            say(`${correct ? "Correct!" : "Not this time."} ` +
+                `${number} → ${next}. Streak: ${streak}`);
+
+            number = next;
+            display.textContent = String(next);
+        }, controls);
+    });
+}
+
+// 11. Simon Garden
+function simon() {
+    const board = grid(2);
+    const symbols = ["🌸", "🌙", "🍀", "☀️"];
+    const names = ["Flower", "Moon", "Leaf", "Sun"];
+    const tiles = [];
+
+    let sequence = [];
+    let index = 0;
+    let accepting = false;
+
+    function illuminate(i) {
+        tiles[i].classList.add("flash");
+        tiles[i].textContent = `★ ${symbols[i]}`;
+
+        later(() => {
+            tiles[i].classList.remove("flash");
+            tiles[i].textContent = symbols[i];
+        }, 450);
+    }
+
+    function nextRound() {
+        accepting = false;
+        index = 0;
+        sequence.push(random(4));
+
+        say(`Watch round ${sequence.length}.`);
+
+        sequence.forEach((value, position) => {
+            later(() => {
+                illuminate(value);
+                say(`Watch: ${names[value]}`);
+            }, position * 850 + 400);
+        });
+
+        later(() => {
+            accepting = true;
+            say("Your turn. Repeat the sequence.");
+        }, sequence.length * 850 + 400);
+    }
+
+    symbols.forEach((symbol, i) => {
+        const tile = button(symbol, () => {
+            if (!accepting) return;
+
+            illuminate(i);
+
+            if (sequence[index] !== i) {
+                accepting = false;
+                say(`Round ${sequence.length} reached. Restart to try again.`);
+                return;
+            }
+
+            index++;
+
+            if (index === sequence.length) {
+                accepting = false;
+                say("Nicely remembered!");
+                later(nextRound, 1200);
+            }
+        }, board);
+
+        tile.setAttribute("aria-label", names[i]);
+        tiles.push(tile);
+    });
+
+    const start = button("Start sequence", () => {
+        start.disabled = true;
+        nextRound();
+    });
+}
+
+// 12. Sliding Tiles
+function sliding() {
+    const board = grid(3);
+    const values = [1,2,3,4,5,6,7,8,0];
+    const tiles = [];
+
+    let moves = 0;
+    let finished = false;
+
+    function neighbors(index) {
+        return [index - 3, index + 3, index - 1, index + 1]
+            .filter(i =>
+                i >= 0 && i < 9 &&
+                Math.abs(Math.floor(i / 3) - Math.floor(index / 3)) +
+                Math.abs(i % 3 - index % 3) === 1
+            );
+    }
+
+    function swap(i, j) {
+        [values[i], values[j]] = [values[j], values[i]];
+    }
+
+    // Shuffle using legal moves so the puzzle remains solvable.
+    for (let n = 0; n < 101; n++) {
+        const empty = values.indexOf(0);
+        const choices = neighbors(empty);
+        swap(empty, choices[random(choices.length)]);
+    }
+
+    function render() {
+        tiles.forEach((tile, i) => {
+            tile.textContent = values[i] || "";
+            tile.style.background = values[i] ? "#e3eee4" : "#d8c5e9";
+            tile.setAttribute(
+                "aria-label",
+                values[i] ? `Tile ${values[i]}` : "Empty space"
+            );
+        });
+    }
+
+    values.forEach((_, i) => {
+        tiles.push(button("", () => {
+            if (finished) return;
+
+            const empty = values.indexOf(0);
+
+            if (!neighbors(empty).includes(i)) return;
+
+            swap(i, empty);
+            moves++;
+            render();
+
+            finished = values.join(",") === "1,2,3,4,5,6,7,8,0";
+
+            say(finished
+                ? `Puzzle solved in ${moves} moves!`
+                : `Moves: ${moves}`);
+        }, board));
+    });
+
+    render();
+}
+
+// 13. Lights Out
+function lightsOut() {
+    const board = grid(3);
+    const cells = Array(9).fill(false);
+    const tiles = [];
+
+    let moves = 0;
+    let finished = false;
+
+    function toggle(i) {
+        for (let j = 0; j < 9; j++) {
+            const distance =
+                Math.abs(Math.floor(i / 3) - Math.floor(j / 3)) +
+                Math.abs(i % 3 - j % 3);
+
+            if (distance <= 1) cells[j] = !cells[j];
+        }
+    }
+
+    for (let i = 0; i < 9; i++) {
+        if (Math.random() < .5) toggle(i);
+    }
+
+    if (!cells.some(Boolean)) toggle(4);
+
+    function render() {
+        tiles.forEach((tile, i) => {
+            tile.className = cells[i] ? "tile-on" : "tile-off";
+            tile.textContent = cells[i] ? "☀" : "·";
+            tile.setAttribute(
+                "aria-label",
+                `Light ${i + 1}: ${cells[i] ? "on" : "off"}`
+            );
+        });
+    }
+
+    cells.forEach((_, i) => {
+        tiles.push(button("", () => {
+            if (finished) return;
+
+            toggle(i);
+            moves++;
+            render();
+
+            finished = !cells.some(Boolean);
+
+            say(finished
+                ? `All lights out in ${moves} moves!`
+                : `Moves: ${moves}`);
+        }, board));
+    });
+
+    render();
+}
+
+// 14. Odd One Out
+function oddOneOut() {
+    const pairs = [
+        ["🌷","🌹"],
+        ["🍎","🍅"],
+        ["🌕","🌙"],
+        ["🌳","🌲"],
+        ["🍋","🍊"],
+        ["🐱","🐭"],
+        ["🌻","🌼"]
+    ];
+
+    const board = grid(4);
+    const tiles = [];
+
+    let odd;
+    let score = 0;
+
+    function next() {
+        odd = random(16);
+        const pair = pairs[random(pairs.length)];
+
+        tiles.forEach((tile, i) => {
+            tile.textContent = i === odd ? pair[1] : pair[0];
+            tile.setAttribute("aria-label", tile.textContent);
+        });
+    }
+
+    for (let i = 0; i < 16; i++) {
+        tiles.push(button("", () => {
+            if (i === odd) {
+                score++;
+                say(`Found it! Score: ${score}`);
+                next();
+            } else {
+                say("Look again. One is different.");
+            }
+        }, board));
+    }
+
+    next();
+}
+
+const games = [
+    ["Memory Garden", memory, "Turn over two cards and find matching pairs."],
+    ["Tic-Tac-Toe", ticTacToe, "Two players share a screen. Make a line of three."],
+    ["Number Guess", guessing, "Find the hidden number from 1 to 100."],
+    ["Rock Paper Scissors", rps, "Choose a move against the garden."],
+    ["Reaction Garden", reaction, "Press the button when it says BLOOM."],
+    ["Catch the Flower", catchFlower, "Catch as many flowers as you can in 20 seconds."],
+    ["Word Scramble", scramble, "Rearrange the letters into a word."],
+    ["Quick Maths", maths, "Solve small arithmetic questions."],
+    ["Color Match", colorMatch, "Choose the displayed ink color."],
+    ["Higher or Lower", higherLower, "Guess whether the next number will be higher or lower."],
+    ["Simon Garden", simon, "Watch the symbols and repeat their order."],
+    ["Sliding Tiles", sliding, "Arrange 1 to 8 in order, with the empty space last."],
+    ["Lights Out", lightsOut, "Turn every light off. Each press also changes its neighbors."],
+    ["Odd One Out", oddOneOut, "Find the symbol that differs from the others."]
+];
+
+games.forEach(([name], i) => {
+    const option = document.createElement("option");
+    option.textContent = `${i + 1}. ${name}`;
+    option.value = i;
+    choice.appendChild(option);
+});
+
+function loadGame() {
+    clearTimers();
+
+    play.replaceChildren();
+    say("");
+
+    const game = games[Number(choice.value)];
+
+    description.textContent = game[2];
+    game[1]();
+}
+
+choice.onchange = loadGame;
+document.getElementById("restart").onclick = loadGame;
+
+loadGame();
+</script>
+
+<script>
+(function() {
+    "use strict";
+
+    
+function reducedMotion() {
+    return window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+}
+
+let audioContext = null;
+let soundEnabled = false;
+
+function enableAudio() {
+    try {
+        if (!audioContext) {
+            const AudioEngine =
+                window.AudioContext || window.webkitAudioContext;
+
+            if (!AudioEngine) return;
+
+            audioContext = new AudioEngine();
+        }
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume().catch(() => {});
+        }
+    } catch (error) {
+        console.log("Sound is unavailable.");
+    }
+}
+
+function melody(kind = "success") {
+    if (!soundEnabled) return;
+
+    enableAudio();
+
+    if (!audioContext) return;
+
+    const notes = {
+        success: [523, 659, 784, 1047],
+        water: [659, 523, 784],
+        sunlight: [784, 988, 1175],
+        food: [392, 523, 659],
+        surprise: [440, 554, 659, 880],
+        click: [659, 784],
+        victory: [523, 659, 784, 1047, 1319]
+    };
+
+    const sequence = notes[kind] || notes.success;
+
+    sequence.forEach((frequency, index) => {
+        try {
+            const oscillator = audioContext.createOscillator();
+            const volume = audioContext.createGain();
+
+            const start = audioContext.currentTime + index * 0.105;
+
+            oscillator.type = "sine";
+            oscillator.frequency.setValueAtTime(frequency, start);
+
+            volume.gain.setValueAtTime(0.001, start);
+
+            volume.gain.exponentialRampToValueAtTime(
+                0.045, start + 0.025
+            );
+
+            volume.gain.exponentialRampToValueAtTime(
+                0.001, start + 0.32
+            );
+
+            oscillator.connect(volume);
+            volume.connect(audioContext.destination);
+
+            oscillator.start(start);
+            oscillator.stop(start + 0.35);
+
+        } catch (_) {}
+    });
+}
+
+function confetti(amount = 65) {
+    if (reducedMotion()) return;
+
+    const colors = [
+        "#A0B932",
+        "#EA83BA",
+        "#8B69D5",
+        "#F0A43F",
+        "#57ABC7",
+        "#EF7E70"
+    ];
+
+    for (let i = 0; i < amount; i++) {
+        const piece = document.createElement("div");
+
+        piece.setAttribute("aria-hidden", "true");
+
+        Object.assign(piece.style, {
+            position: "fixed",
+            pointerEvents: "none",
+            zIndex: 99999,
+            left: (Math.random() * 100) + "%",
+            top: "-14px",
+            width: (5 + Math.random() * 6) + "px",
+            height: (7 + Math.random() * 9) + "px",
+            borderRadius: Math.random() > 0.5 ? "50%" : "3px",
+            background: colors[
+                Math.floor(Math.random() * colors.length)
+            ]
+        });
+
+        document.body.appendChild(piece);
+
+        const duration = 1300 + Math.random() * 1300;
+        const delay = Math.random() * 450;
+
+        if (piece.animate) {
+            const animation = piece.animate([
+                {
+                    transform: "translate(0, 0) rotate(0deg)",
+                    opacity: 1
+                },
+                {
+                    transform:
+                        `translate(${Math.random() * 180 - 90}px, ` +
+                        `${window.innerHeight + 40}px) ` +
+                        `rotate(${360 + Math.random() * 720}deg)`,
+                    opacity: 0.15
+                }
+            ], {
+                duration,
+                delay,
+                easing: "cubic-bezier(.15,.55,.5,1)",
+                fill: "forwards"
+            });
+
+            animation.onfinish = () => piece.remove();
+        }
+
+        setTimeout(() => piece.remove(), duration + delay + 100);
+    }
+}
+
+
+    const soundButton = document.createElement("button");
+
+    soundButton.type = "button";
+    soundButton.textContent = "🔇 Sound off";
+    soundButton.setAttribute("aria-pressed", "false");
+
+    const controls = document.querySelector(".arcade .row");
+
+    if (controls) {
+        controls.appendChild(soundButton);
+    }
+
+    soundButton.onclick = () => {
+        soundEnabled = !soundEnabled;
+
+        soundButton.textContent = soundEnabled
+            ? "🔊 Sound on"
+            : "🔇 Sound off";
+
+        soundButton.setAttribute(
+            "aria-pressed",
+            String(soundEnabled)
+        );
+
+        if (soundEnabled) {
+            enableAudio();
+            melody("click");
+        }
+    };
+
+    const originalSay = say;
+
+    say = function(message) {
+        originalSay(message);
+
+        const text = String(message);
+
+        const victory = (
+            /^All pairs found/.test(text) ||
+            /^Player [XO] wins/.test(text) ||
+            /^You win!/.test(text) ||
+            /^Correct! \d+ guesses/.test(text) ||
+            /^Puzzle solved/.test(text) ||
+            /^All lights out/.test(text) ||
+            /^Nicely remembered/.test(text) ||
+            /^Round complete! [1-9]/.test(text)
+        );
+
+        const positive = (
+            /^Correct!/.test(text) ||
+            /^Found it!/.test(text) ||
+            /^Your reaction time/.test(text) ||
+            /^\d+ pairs found/.test(text)
+        );
+
+        if (victory) {
+            confetti(85);
+            melody("victory");
+
+        } else if (positive) {
+            confetti(15);
+            melody("success");
+        }
+
+        if (
+            (victory || positive) &&
+            !reducedMotion() &&
+            statusBox.animate
+        ) {
+            statusBox.animate([
+                {
+                    transform: "scale(.92)",
+                    opacity: .4
+                },
+                {
+                    transform: "scale(1.08)",
+                    opacity: 1
+                },
+                {
+                    transform: "scale(1)",
+                    opacity: 1
+                }
+            ], {
+                duration: 450
+            });
+        }
+    };
+})();
+</script>
+
+</body>
+</html>
